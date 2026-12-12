@@ -126,13 +126,24 @@ function makeNes() {
   });
 }
 
-function frameLoop() {
+var lastFrameTime = 0, frameAcc = 0;
+var FRAME_MS = 1000 / 60.0988; /* NTSC NES refresh */
+function frameLoop(now) {
   if (!running) return;
-  if (!paused && nes) {
-    try { nes.frame(); }
-    catch (e) { stopWithError('The emulator hit a snag running this cartridge: ' + e.message); return; }
-  }
   rafId = requestAnimationFrame(frameLoop);
+  if (paused || !nes) { lastFrameTime = now; frameAcc = 0; return; }
+  if (!lastFrameTime) lastFrameTime = now;
+  frameAcc += now - lastFrameTime;
+  lastFrameTime = now;
+  var steps = Math.floor(frameAcc / FRAME_MS);
+  if (steps > 3) steps = 3; /* avoid spiral after tab switch */
+  frameAcc -= steps * FRAME_MS;
+  if (frameAcc > FRAME_MS) frameAcc = 0;
+  try {
+    for (var i = 0; i < steps; i++) nes.frame();
+  } catch (e) {
+    stopWithError('The emulator hit a snag running this cartridge: ' + e.message);
+  }
 }
 
 function stopWithError(msg) {
