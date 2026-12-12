@@ -46,7 +46,7 @@ in [CREDITS.md](CREDITS.md) and on the page itself.
 |---|---|
 | 🕹️ **Instant play** | Click a shelf card, game boots on the CRT screen with scanlines |
 | 🖼️ **Preview shelf** | Every card shows the game at a glance — real screenshots for playable games |
-| 📼 **Bring your own cartridge** | Drag & drop any `.nes` file, or tap to browse |
+| 📼 **Bring your own cartridge** | Drop bar sits right above the shelf — drag & drop any `.nes` file, or tap to browse |
 | ⌨️ **Keyboard** | Arrows = D-pad, `Z` = B, `X` = A, `Enter` = Start, `Shift` = Select, `P` = pause; player 2 on `WASD` + `F`/`G` |
 | 📱 **Touch** | On-screen D-pad, A/B, Start/Select on phones and tablets |
 | ⛶ **Big screen** | Full-screen and theater modes, 4:3 kept, touch pad stays reachable |
