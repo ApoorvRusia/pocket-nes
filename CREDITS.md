@@ -105,5 +105,13 @@ your browser. Nothing a visitor drops in is uploaded or stored anywhere.
 - Background art (`docs/assets/homage-heroes.webp`) is original pixel art
   created for this page — generic 8-bit hero archetypes, no franchise
   characters.
+- Shelf preview images (`docs/assets/previews/`):
+  - Super Tilt Bro, Lan Master, Zooming Secretary, Lawn Mower, Chase, and
+    Concentration Room: real gameplay screenshots captured by running the
+    bundled ROMs above in JSNES — same licenses as the games themselves.
+  - Blade Buster, Alter Ego, Böbl, Spacegulls, and Micro Mages: original
+    pixel-art illustrations created for this page, evoking each game's
+    genre. They are **not** screenshots and not the makers' artwork or
+    sprites, since those ROMs are not hosted here.
 
 Pocket NES is a fan-made player and is not affiliated with Nintendo.

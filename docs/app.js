@@ -5,47 +5,47 @@
    allow redistribution; type:'link' games are free from their maker but not
    licensed for re-hosting, so the card links to the maker's own page. */
 var GAMES = [
-  { type:'play', title:'Super Tilt Bro', rom:'roms/super-tilt-bro.nes', color:'#1e90ff',
+  { type:'play', title:'Super Tilt Bro', img:'assets/previews/super-tilt-bro.png', alt:'Super Tilt Bro gameplay screenshot — two fighters on a floating stage', rom:'roms/super-tilt-bro.nes', color:'#1e90ff',
     meta:'Versus platform fighter · 1–2P · by sgadrat',
     url:'https://sgadrat.itch.io/super-tilt-bro',
     credit:'by Sylvain Gadrat (sgadrat) and contributors. WTFPL — the author explicitly permits redistribution; this is the no-network UNROM build compiled from the official source so it runs in this emulator.' },
-  { type:'play', title:'Lan Master', rom:'roms/lan-master.nes', color:'#ffa502',
+  { type:'play', title:'Lan Master', img:'assets/previews/lan-master.png', alt:'Lan Master gameplay screenshot — a grid of network tiles to connect', rom:'roms/lan-master.nes', color:'#ffa502',
     meta:'NetWalk-style puzzler · 1P · by Shiru',
     url:'https://shiru.untergrund.net/software.shtml',
     credit:'by Shiru (2011). Released into the public domain, per its manual. ROM from the maker’s own site.' },
-  { type:'play', title:'Zooming Secretary', rom:'roms/zooming-secretary.nes', color:'#ff6b81',
+  { type:'play', title:'Zooming Secretary', img:'assets/previews/zooming-secretary.png', alt:'Zooming Secretary gameplay screenshot — office platforms and ladders', rom:'roms/zooming-secretary.nes', color:'#ff6b81',
     meta:'Game & Watch-style arcade · 1P · Shiru + PinWizz',
     url:'https://shiru.untergrund.net/software.shtml',
     credit:'by Shiru (code/sound) and Alexei “PinWizz” Bespalko (graphics), 2011. Creative Commons Attribution (CC BY), per its manual. ROM from the maker’s own site.' },
-  { type:'play', title:'Lawn Mower', rom:'roms/lawn-mower.nes', color:'#2ed573',
+  { type:'play', title:'Lawn Mower', img:'assets/previews/lawn-mower.png', alt:'Lawn Mower gameplay screenshot — a mower cutting a green lawn', rom:'roms/lawn-mower.nes', color:'#2ed573',
     meta:'Mow-the-lawn arcade · 1P · by Shiru',
     url:'https://shiru.untergrund.net/software.shtml',
     credit:'by Shiru (2011). Released into the public domain, per its manual. ROM from the maker’s own site.' },
-  { type:'play', title:'Chase', rom:'roms/chase.nes', color:'#eccc68',
+  { type:'play', title:'Chase', img:'assets/previews/chase.png', alt:'Chase gameplay screenshot — a maze of blocks and gems', rom:'roms/chase.nes', color:'#eccc68',
     meta:'Maze chase · 1P · by Shiru',
     url:'https://shiru.untergrund.net/software.shtml',
     credit:'by Shiru (2012), public domain. ROM from the maker’s own site.' },
-  { type:'play', title:'Concentration Room', rom:'roms/concentration-room.nes', color:'#7bed9f',
+  { type:'play', title:'Concentration Room', img:'assets/previews/concentration-room.png', alt:'Concentration Room gameplay screenshot — a ring of face-down cards', rom:'roms/concentration-room.nes', color:'#7bed9f',
     meta:'Card-matching · 1–2P / vs CPU · Damian Yerrick',
     url:'https://github.com/pinobatch/croom-nes',
     credit:'by Damian Yerrick (2010). GPL-3.0-or-later with the author’s special exception permitting distribution of exact iNES copies without source; source is on GitHub. ROM is the author’s own release build.' },
-  { type:'link', title:'Blade Buster', color:'#ff4757',
+  { type:'link', title:'Blade Buster', img:'assets/previews/blade-buster.webp', alt:'Original pixel-art illustration evoking a vertical shoot-em-up boss fight (not a screenshot)', color:'#ff4757',
     meta:'Shoot-’em-up · 1P · High Level Challenge — free from the maker, then drop it in',
     url:'http://hlc6502.web.fc2.com/Bbuster.htm',
     credit:'by High Level Challenge. Free download from the maker; no redistribution license is stated, so it is not hosted here — get it there and drop the .nes in above.' },
-  { type:'link', title:'Alter Ego', color:'#ffa502',
+  { type:'link', title:'Alter Ego', img:'assets/previews/alter-ego.webp', alt:'Original pixel-art illustration of a hero facing his mirror phantom (not a screenshot)', color:'#ffa502',
     meta:'Puzzle platformer · 1P · Shiru / Denis Grachev — free from the maker, then drop it in',
     url:'https://shiru.untergrund.net/software.shtml',
     credit:'NES version by Shiru, original design by Denis Grachev, music by Kulor. Freeware, but no exact license was negotiated, so it is not hosted here — get it from the maker and drop the .nes in above.' },
-  { type:'link', title:'Böbl', color:'#2ed573',
+  { type:'link', title:'Böbl', img:'assets/previews/bobl.webp', alt:'Original pixel-art illustration of a frog in a bubble underwater (not a screenshot)', color:'#2ed573',
     meta:'Bubble platformer · 1P · Morphcat — free from the maker (needs a desktop emulator)',
     url:'https://morphcatgames.itch.io/bobl',
     credit:'by Morphcat Games. Free (name-your-price) from the maker, with no redistribution grant, so it is not hosted here. It also needs the FME-7 mapper (69), which this browser emulator does not support — play it in Mesen or FCEUX.' },
-  { type:'link', title:'Spacegulls', color:'#eccc68',
+  { type:'link', title:'Spacegulls', img:'assets/previews/spacegulls.webp', alt:'Original pixel-art illustration of seagulls in space helmets (not a screenshot)', color:'#eccc68',
     meta:'Arcade action · 1–2P · Morphcat — free from the maker, then drop it in',
     url:'https://morphcatgames.itch.io/spacegulls',
     credit:'by Morphcat Games. Free (name-your-price) from the maker, with no redistribution grant, so it is not hosted here — get it there and drop the .nes in above; it will play here.' },
-  { type:'link', title:'Micro Mages', color:'#ff6b81',
+  { type:'link', title:'Micro Mages', img:'assets/previews/micro-mages.webp', alt:'Original pixel-art illustration of four tiny wizards in a castle (not a screenshot)', color:'#ff6b81',
     meta:'Co-op platformer · 1–4P · Morphcat — paid game, worth it',
     url:'https://morphcatgames.itch.io/micromages',
     credit:'by Morphcat Games. This one is a paid game (there is no free demo), so it is not hosted here — buy it from the maker and drop the .nes in above; it will play here.' },
@@ -248,10 +248,13 @@ GAMES.forEach(function (g) {
   card.style.setProperty('--c', g.color);
   card.innerHTML =
     '<span class="cart-top"></span>' +
+    '<img class="card-img" alt="" loading="lazy" width="256" height="192">' +
     '<span class="card-title"></span>' +
     '<span class="card-meta"></span>' +
     '<span class="badge' + (g.type === 'play' ? '' : ' link') + '">' +
       (g.type === 'play' ? '▶ PLAY' : 'GET IT ↗') + '</span>';
+  var img = card.querySelector('.card-img');
+  img.src = g.img; img.alt = g.alt;
   card.querySelector('.card-title').textContent = g.title;
   card.querySelector('.card-meta').textContent = g.meta;
   shelf.appendChild(card);
@@ -378,5 +381,48 @@ btnLoad.addEventListener('click', function () {
     setStatus('State loaded — ' + currentTitle);
   } catch (e) { setStatus('Could not load state: ' + e.message, true); }
   updateButtons();
+});
+
+/* ---------- fullscreen + theater ---------- */
+var playCol = document.getElementById('playCol');
+var btnFull = document.getElementById('btnFull');
+var btnTheater = document.getElementById('btnTheater');
+function isFullscreen() {
+  return !!(document.fullscreenElement || document.webkitFullscreenElement);
+}
+function updateFullBtn() {
+  var on = isFullscreen() || playCol.classList.contains('maximized');
+  btnFull.textContent = on ? '⛶ EXIT FULL' : '⛶ FULL SCREEN';
+}
+function exitMaximized() { playCol.classList.remove('maximized'); updateFullBtn(); }
+function toggleFullscreen() {
+  if (playCol.classList.contains('maximized')) { exitMaximized(); return; }
+  if (isFullscreen()) {
+    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    return;
+  }
+  var req = playCol.requestFullscreen || playCol.webkitRequestFullscreen;
+  if (req) {
+    var p;
+    try { p = req.call(playCol); } catch (e) { p = null; }
+    if (p && p.catch) p.catch(function () {
+      playCol.classList.add('maximized'); updateFullBtn();
+    });
+  } else {
+    /* e.g. iPhone Safari: maximized in-page mode instead */
+    playCol.classList.add('maximized');
+  }
+  updateFullBtn();
+}
+btnFull.addEventListener('click', function () { toggleFullscreen(); btnFull.blur(); });
+document.addEventListener('fullscreenchange', updateFullBtn);
+document.addEventListener('webkitfullscreenchange', updateFullBtn);
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && playCol.classList.contains('maximized')) exitMaximized();
+});
+btnTheater.addEventListener('click', function () {
+  var on = document.body.classList.toggle('theater');
+  btnTheater.textContent = on ? '⤢ SHELF' : '⤢ THEATER';
+  btnTheater.blur();
 });
 updateButtons();
