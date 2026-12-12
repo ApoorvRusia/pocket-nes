@@ -1,0 +1,86 @@
+<div align="center">
+
+# 🎮 Pocket NES
+
+**Real 8-bit homebrew, playable in your browser. No downloads, no installs.**
+
+[![Play it live](https://img.shields.io/badge/▶_PLAY_IT_LIVE-apoorvrusia.github.io%2Fpocket--nes-e60012?style=for-the-badge)](https://apoorvrusia.github.io/pocket-nes/)
+[![GitHub Pages](https://img.shields.io/badge/hosted_on-GitHub_Pages-222222?style=for-the-badge&logo=github)](https://apoorvrusia.github.io/pocket-nes/)
+[![No tracking](https://img.shields.io/badge/tracking-none-2ed573?style=for-the-badge)](#privacy-by-design)
+
+![Pocket NES homage heroes](docs/assets/homage-heroes.webp)
+
+</div>
+
+I wanted a little arcade page of my own where I could try NES homebrew games —
+the brilliant new games indie developers still make for a console from 1983 —
+without installing an emulator or hunting down files. So I built one: pick a
+cartridge off the shelf and it plays on the CRT, right in the tab. You can
+also drop in your own `.nes` file; it never leaves your browser.
+
+## What's on the shelf
+
+| Game | Maker | How it plays here |
+|---|---|---|
+| **Super Tilt Bro** | sgadrat & contributors | ▶ Plays in-page (no-network UNROM build, compiled from the official WTFPL source) |
+| **Lan Master** | Shiru | ▶ Plays in-page (public domain) |
+| **Zooming Secretary** | Shiru + Alexei "PinWizz" Bespalko | ▶ Plays in-page (CC BY) |
+| **Lawn Mower** | Shiru | ▶ Plays in-page (public domain) |
+| **Chase** | Shiru | ▶ Plays in-page (public domain) |
+| **Concentration Room** | Damian Yerrick | ▶ Plays in-page (GPL-3.0-or-later + author's iNES exception) |
+| **Blade Buster** | High Level Challenge | Free from the maker → drop it in |
+| **Alter Ego** | Shiru / Denis Grachev | Free from the maker → drop it in |
+| **Böbl** | Morphcat Games | Free from the maker (needs FME-7 — use a desktop emulator) |
+| **Spacegulls** | Morphcat Games | Free from the maker → drop it in |
+| **Micro Mages** | Morphcat Games | Paid game, worth it → drop it in |
+
+I only host a ROM file here when the maker's license or terms clearly allow
+redistribution. Free-to-download is not the same as free-to-rehost, so the
+rest link to the maker's own page — grab the game there, drop the `.nes` onto
+the page, and it plays. Full per-game credits, licenses, and source links are
+in [CREDITS.md](CREDITS.md) and on the page itself.
+
+## Features
+
+| | |
+|---|---|
+| 🕹️ **Instant play** | Click a shelf card, game boots on the CRT screen with scanlines |
+| 📼 **Bring your own cartridge** | Drag & drop any `.nes` file, or tap to browse |
+| ⌨️ **Keyboard** | Arrows = D-pad, `Z` = B, `X` = A, `Enter` = Start, `Shift` = Select, `P` = pause; player 2 on `WASD` + `F`/`G` |
+| 📱 **Touch** | On-screen D-pad, A/B, Start/Select on phones and tablets |
+| 🔊 **Sound** | Original chiptune audio, mutable from the TV bar |
+| 💾 **Save states** | Save/load a state in the tab — it lives in memory only and is gone when you close it |
+| ⏸️ **Pause & reset** | From the TV bar, like a real console |
+
+## Privacy by design
+
+This page stores no information. It's a fully static site: no backend, no
+accounts, no analytics, no tracking, no session replay, and **zero external
+requests** — the emulator, art, and games are all bundled in this repo and
+served from the same origin. A cartridge you drop in lives only in your
+browser's memory for the session; it is never uploaded and never persisted
+anywhere. Close the tab and everything is gone.
+
+## Also in the box
+
+- **[JSNES](https://github.com/bfirsh/jsnes) 3.1.0** (Apache License 2.0) does
+  the emulation, bundled locally in `docs/vendor/` with its license text.
+- The background is original pixel art — a crowd of homage heroes drawn for
+  this page. No franchise characters, no borrowed art.
+- System fonts only, `prefers-reduced-motion` respected.
+- Pocket NES is a fan-made player and is not affiliated with Nintendo.
+
+## Run it locally
+
+```bash
+git clone https://github.com/ApoorvRusia/pocket-nes.git
+cd pocket-nes/docs
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+## Makers
+
+If you made one of these games and want it added, changed, credited
+differently, or removed, open an issue — I'll sort it out. And thank you for
+keeping the NES alive. 🕹️

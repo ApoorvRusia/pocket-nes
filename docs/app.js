@@ -1,0 +1,371 @@
+'use strict';
+/* Pocket NES player — JSNES (MIT) bundled in vendor/. No external requests. */
+
+/* Shelf data. type:'play' ROMs are hosted here under a license/terms that
+   allow redistribution; type:'link' games are free from their maker but not
+   licensed for re-hosting, so the card links to the maker's own page. */
+var GAMES = [
+  { type:'play', title:'Super Tilt Bro', rom:'roms/super-tilt-bro.nes', color:'#1e90ff',
+    meta:'Versus platform fighter · 1–2P · by sgadrat',
+    url:'https://sgadrat.itch.io/super-tilt-bro',
+    credit:'by Sylvain Gadrat (sgadrat) and contributors. WTFPL — the author explicitly permits redistribution; this is the no-network UNROM build compiled from the official source so it runs in this emulator.' },
+  { type:'play', title:'Lan Master', rom:'roms/lan-master.nes', color:'#ffa502',
+    meta:'NetWalk-style puzzler · 1P · by Shiru',
+    url:'https://shiru.untergrund.net/software.shtml',
+    credit:'by Shiru (2011). Released into the public domain, per its manual. ROM from the maker’s own site.' },
+  { type:'play', title:'Zooming Secretary', rom:'roms/zooming-secretary.nes', color:'#ff6b81',
+    meta:'Game & Watch-style arcade · 1P · Shiru + PinWizz',
+    url:'https://shiru.untergrund.net/software.shtml',
+    credit:'by Shiru (code/sound) and Alexei “PinWizz” Bespalko (graphics), 2011. Creative Commons Attribution (CC BY), per its manual. ROM from the maker’s own site.' },
+  { type:'play', title:'Lawn Mower', rom:'roms/lawn-mower.nes', color:'#2ed573',
+    meta:'Mow-the-lawn arcade · 1P · by Shiru',
+    url:'https://shiru.untergrund.net/software.shtml',
+    credit:'by Shiru (2011). Released into the public domain, per its manual. ROM from the maker’s own site.' },
+  { type:'play', title:'Chase', rom:'roms/chase.nes', color:'#eccc68',
+    meta:'Maze chase · 1P · by Shiru',
+    url:'https://shiru.untergrund.net/software.shtml',
+    credit:'by Shiru (2012), public domain. ROM from the maker’s own site.' },
+  { type:'play', title:'Concentration Room', rom:'roms/concentration-room.nes', color:'#7bed9f',
+    meta:'Card-matching · 1–2P / vs CPU · Damian Yerrick',
+    url:'https://github.com/pinobatch/croom-nes',
+    credit:'by Damian Yerrick (2010). GPL-3.0-or-later with the author’s special exception permitting distribution of exact iNES copies without source; source is on GitHub. ROM is the author’s own release build.' },
+  { type:'link', title:'Blade Buster', color:'#ff4757',
+    meta:'Shoot-’em-up · 1P · High Level Challenge — free from the maker, then drop it in',
+    url:'http://hlc6502.web.fc2.com/Bbuster.htm',
+    credit:'by High Level Challenge. Free download from the maker; no redistribution license is stated, so it is not hosted here — get it there and drop the .nes in above.' },
+  { type:'link', title:'Alter Ego', color:'#ffa502',
+    meta:'Puzzle platformer · 1P · Shiru / Denis Grachev — free from the maker, then drop it in',
+    url:'https://shiru.untergrund.net/software.shtml',
+    credit:'NES version by Shiru, original design by Denis Grachev, music by Kulor. Freeware, but no exact license was negotiated, so it is not hosted here — get it from the maker and drop the .nes in above.' },
+  { type:'link', title:'Böbl', color:'#2ed573',
+    meta:'Bubble platformer · 1P · Morphcat — free from the maker (needs a desktop emulator)',
+    url:'https://morphcatgames.itch.io/bobl',
+    credit:'by Morphcat Games. Free (name-your-price) from the maker, with no redistribution grant, so it is not hosted here. It also needs the FME-7 mapper (69), which this browser emulator does not support — play it in Mesen or FCEUX.' },
+  { type:'link', title:'Spacegulls', color:'#eccc68',
+    meta:'Arcade action · 1–2P · Morphcat — free from the maker, then drop it in',
+    url:'https://morphcatgames.itch.io/spacegulls',
+    credit:'by Morphcat Games. Free (name-your-price) from the maker, with no redistribution grant, so it is not hosted here — get it there and drop the .nes in above; it will play here.' },
+  { type:'link', title:'Micro Mages', color:'#ff6b81',
+    meta:'Co-op platformer · 1–4P · Morphcat — paid game, worth it',
+    url:'https://morphcatgames.itch.io/micromages',
+    credit:'by Morphcat Games. This one is a paid game (there is no free demo), so it is not hosted here — buy it from the maker and drop the .nes in above; it will play here.' },
+];
+
+var SUPPORTED_MAPPERS = [0,1,2,3,4,5,7,9,11,34,38,66,71,79,94,118,119,140,180,240,241]; /* JSNES 3.1.0 */
+var SCREEN_W = 256, SCREEN_H = 240;
+
+var canvas = document.getElementById('canvas');
+var ctx = canvas.getContext('2d');
+var imageData = ctx.createImageData(SCREEN_W, SCREEN_H);
+var buf = new ArrayBuffer(imageData.data.length);
+var buf8 = new Uint8ClampedArray(buf);
+var buf32 = new Uint32Array(buf);
+
+var splash = document.getElementById('splash');
+var gameNameEl = document.getElementById('gameName');
+var pressEl = document.getElementById('pressStart');
+var statusEl = document.getElementById('status');
+var led = document.getElementById('led');
+var btnPause = document.getElementById('btnPause');
+var btnReset = document.getElementById('btnReset');
+var btnMute = document.getElementById('btnMute');
+var btnSave = document.getElementById('btnSave');
+var btnLoad = document.getElementById('btnLoad');
+
+function setStatus(msg, isError) {
+  statusEl.textContent = msg;
+  statusEl.className = 'status' + (isError ? ' error' : '');
+}
+
+/* ---------- audio ---------- */
+var audioCtx = null, audioNode = null, muted = false;
+var AUDIO_CAP = 16384;
+var audioL = new Float32Array(AUDIO_CAP), audioR = new Float32Array(AUDIO_CAP);
+var audioRead = 0, audioWrite = 0;
+function audioPush(l, r) {
+  var next = (audioWrite + 1) % AUDIO_CAP;
+  if (next === audioRead) return; /* full: drop */
+  audioL[audioWrite] = l; audioR[audioWrite] = r; audioWrite = next;
+}
+function ensureAudio() {
+  if (audioCtx) { if (audioCtx.state === 'suspended') audioCtx.resume(); return; }
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  try { audioCtx = new AC({ sampleRate: 48000 }); }
+  catch (e) { audioCtx = new AC(); }
+  audioNode = audioCtx.createScriptProcessor(1024, 0, 2);
+  audioNode.onaudioprocess = function (e) {
+    var outL = e.outputBuffer.getChannelData(0);
+    var outR = e.outputBuffer.getChannelData(1);
+    for (var i = 0; i < outL.length; i++) {
+      if (muted || audioRead === audioWrite) { outL[i] = 0; outR[i] = 0; }
+      else {
+        outL[i] = audioL[audioRead]; outR[i] = audioR[audioRead];
+        audioRead = (audioRead + 1) % AUDIO_CAP;
+      }
+    }
+  };
+  audioNode.connect(audioCtx.destination);
+}
+
+/* ---------- emulator ---------- */
+var nes = null, rafId = null, running = false, paused = false;
+var currentTitle = null, currentRomString = null, savedState = null;
+
+function makeNes() {
+  return new jsnes.NES({
+    sampleRate: audioCtx ? audioCtx.sampleRate : 48000,
+    onFrame: function (frameBuffer) {
+      for (var i = 0; i < SCREEN_W * SCREEN_H; i++) {
+        buf32[i] = 0xff000000 | frameBuffer[i];
+      }
+      imageData.data.set(buf8);
+      ctx.putImageData(imageData, 0, 0);
+    },
+    onAudioSample: function (l, r) { audioPush(l, r); }
+  });
+}
+
+function frameLoop() {
+  if (!running) return;
+  if (!paused && nes) {
+    try { nes.frame(); }
+    catch (e) { stopWithError('The emulator hit a snag running this cartridge: ' + e.message); return; }
+  }
+  rafId = requestAnimationFrame(frameLoop);
+}
+
+function stopWithError(msg) {
+  running = false; paused = false;
+  if (rafId) cancelAnimationFrame(rafId);
+  led.className = 'led';
+  setStatus(msg, true);
+  splash.hidden = false;
+  pressEl.textContent = 'PICK ANOTHER CARTRIDGE';
+  updateButtons();
+}
+
+function updateButtons() {
+  var active = !!currentRomString;
+  btnPause.disabled = !active;
+  btnReset.disabled = !active;
+  btnMute.disabled = !active;
+  btnSave.disabled = !active;
+  btnLoad.disabled = !active || !savedState;
+  btnPause.textContent = paused ? '▶ RESUME' : '❚❚ PAUSE';
+  btnMute.textContent = muted ? '🔇 MUTED' : '🔊 SOUND';
+}
+
+function parseHeader(bytes) {
+  if (bytes.length < 16 || bytes[0] !== 0x4e || bytes[1] !== 0x45 ||
+      bytes[2] !== 0x53 || bytes[3] !== 0x1a) return null;
+  return { mapper: (bytes[6] >> 4) | (bytes[7] & 0xf0), prg: bytes[4], chr: bytes[5] };
+}
+
+function bytesToBinaryString(bytes) {
+  var out = '', CHUNK = 0x8000;
+  for (var i = 0; i < bytes.length; i += CHUNK) {
+    out += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+  }
+  return out;
+}
+
+function loadRomBytes(bytes, title) {
+  var header = parseHeader(bytes);
+  if (!header) {
+    setStatus('That file is not an NES cartridge — a valid .nes file starts with the iNES header. ' +
+              'If it came in a .zip, unzip it first.', true);
+    return false;
+  }
+  if (SUPPORTED_MAPPERS.indexOf(header.mapper) === -1) {
+    setStatus('"' + title + '" uses mapper ' + header.mapper + ', which this browser emulator ' +
+              'does not support yet — it would boot to a black screen, so I have not loaded it. ' +
+              'Try it in a desktop emulator like Mesen instead.', true);
+    return false;
+  }
+  ensureAudio();
+  nes = makeNes();
+  try {
+    nes.loadROM(bytesToBinaryString(bytes));
+  } catch (e) {
+    setStatus('Could not load "' + title + '": ' + e.message, true);
+    return false;
+  }
+  currentTitle = title;
+  currentRomString = bytesToBinaryString(bytes);
+  savedState = null;
+  paused = false;
+  splash.hidden = true;
+  led.className = 'led on';
+  if (!running) { running = true; rafId = requestAnimationFrame(frameLoop); }
+  setStatus('Now playing: ' + title + '  ·  Arrows = D-pad, Z = B, X = A, Enter = Start.');
+  updateButtons();
+  return true;
+}
+
+function loadShelfGame(game, card) {
+  setStatus('Loading ' + game.title + '…');
+  fetch(game.rom)
+    .then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.arrayBuffer();
+    })
+    .then(function (ab) {
+      if (loadRomBytes(new Uint8Array(ab), game.title)) {
+        document.querySelectorAll('.card.active').forEach(function (c) { c.classList.remove('active'); });
+        if (card) card.classList.add('active');
+        document.getElementById('screen').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    })
+    .catch(function (e) { setStatus('Could not fetch ' + game.title + ' (' + e.message + ').', true); });
+}
+
+/* ---------- shelf + credits ---------- */
+var shelf = document.getElementById('shelf');
+var creditList = document.getElementById('creditList');
+GAMES.forEach(function (g) {
+  var card;
+  if (g.type === 'play') {
+    card = document.createElement('button');
+    card.type = 'button';
+    card.addEventListener('click', function () { loadShelfGame(g, card); });
+  } else {
+    card = document.createElement('a');
+    card.href = g.url; card.target = '_blank'; card.rel = 'noopener';
+  }
+  card.className = 'card';
+  card.style.setProperty('--c', g.color);
+  card.innerHTML =
+    '<span class="cart-top"></span>' +
+    '<span class="card-title"></span>' +
+    '<span class="card-meta"></span>' +
+    '<span class="badge' + (g.type === 'play' ? '' : ' link') + '">' +
+      (g.type === 'play' ? '▶ PLAY' : 'GET IT ↗') + '</span>';
+  card.querySelector('.card-title').textContent = g.title;
+  card.querySelector('.card-meta').textContent = g.meta;
+  shelf.appendChild(card);
+
+  var li = document.createElement('li');
+  var b = document.createElement('b'); b.textContent = g.title;
+  li.appendChild(b);
+  li.appendChild(document.createTextNode(' — ' + g.credit + ' '));
+  var a = document.createElement('a');
+  a.href = g.url; a.target = '_blank'; a.rel = 'noopener';
+  a.textContent = g.type === 'play' ? 'Maker’s page ↗' : 'Get it from the maker ↗';
+  li.appendChild(a);
+  creditList.appendChild(li);
+});
+
+/* ---------- drop your own ---------- */
+var drop = document.getElementById('drop');
+var fileInput = document.getElementById('file');
+function handleFile(file) {
+  if (!file) return;
+  if (!/\.nes$/i.test(file.name)) {
+    setStatus('"' + file.name + '" does not look like a .nes cartridge. ' +
+              'Drop the raw .nes file (unzip it first if needed).', true);
+    return;
+  }
+  file.arrayBuffer().then(function (ab) {
+    var title = file.name.replace(/\.nes$/i, '');
+    if (loadRomBytes(new Uint8Array(ab), title)) {
+      document.querySelectorAll('.card.active').forEach(function (c) { c.classList.remove('active'); });
+      document.getElementById('screen').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }).catch(function () { setStatus('Could not read that file.', true); });
+}
+drop.addEventListener('click', function () { fileInput.click(); });
+drop.addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
+});
+fileInput.addEventListener('change', function () { handleFile(fileInput.files[0]); fileInput.value = ''; });
+['dragenter', 'dragover'].forEach(function (ev) {
+  document.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); });
+});
+['dragleave', 'drop'].forEach(function (ev) {
+  document.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); });
+});
+document.addEventListener('drop', function (e) {
+  if (e.dataTransfer && e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+});
+
+/* ---------- controls ---------- */
+var KEYMAP = {
+  ArrowUp: 'UP', ArrowDown: 'DOWN', ArrowLeft: 'LEFT', ArrowRight: 'RIGHT',
+  KeyZ: 'B', KeyX: 'A', Enter: 'START', ShiftLeft: 'SELECT', ShiftRight: 'SELECT'
+};
+function press(btn, down, player) {
+  if (!nes || !running) return;
+  var code = jsnes.Controller['BUTTON_' + btn];
+  if (code === undefined) return;
+  if (down) nes.buttonDown(player || 1, code); else nes.buttonUp(player || 1, code);
+}
+var KEYMAP2 = {
+  KeyW: 'UP', KeyS: 'DOWN', KeyA: 'LEFT', KeyD: 'RIGHT', KeyF: 'B', KeyG: 'A'
+};
+document.addEventListener('keydown', function (e) {
+  if (e.code === 'KeyP') { togglePause(); return; }
+  var btn = KEYMAP[e.code];
+  if (btn) { e.preventDefault(); if (!e.repeat) press(btn, true, 1); return; }
+  var btn2 = KEYMAP2[e.code];
+  if (!btn2) return;
+  e.preventDefault();
+  if (!e.repeat) press(btn2, true, 2);
+});
+document.addEventListener('keyup', function (e) {
+  var btn = KEYMAP[e.code];
+  if (btn) { e.preventDefault(); press(btn, false, 1); return; }
+  var btn2 = KEYMAP2[e.code];
+  if (!btn2) return;
+  e.preventDefault();
+  press(btn2, false, 2);
+});
+document.querySelectorAll('.touch [data-btn]').forEach(function (el) {
+  var btn = el.getAttribute('data-btn');
+  function on(e) { e.preventDefault(); ensureAudio(); press(btn, true); }
+  function off(e) { e.preventDefault(); press(btn, false); }
+  el.addEventListener('pointerdown', on);
+  el.addEventListener('pointerup', off);
+  el.addEventListener('pointerleave', off);
+  el.addEventListener('pointercancel', off);
+  el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+});
+
+/* ---------- tv buttons ---------- */
+function togglePause() {
+  if (!currentRomString) return;
+  paused = !paused;
+  setStatus(paused ? 'Paused — ' + currentTitle : 'Now playing: ' + currentTitle);
+  updateButtons();
+}
+btnPause.addEventListener('click', togglePause);
+btnReset.addEventListener('click', function () {
+  if (!currentRomString) return;
+  nes = makeNes();
+  nes.loadROM(currentRomString);
+  paused = false;
+  splash.hidden = true;
+  setStatus('Reset — ' + currentTitle);
+  updateButtons();
+});
+btnMute.addEventListener('click', function () { muted = !muted; updateButtons(); });
+btnSave.addEventListener('click', function () {
+  if (!nes || typeof nes.toJSON !== 'function') {
+    setStatus('Save states are not supported by this emulator build.', true); return;
+  }
+  try {
+    savedState = JSON.stringify(nes.toJSON());
+    setStatus('State saved for ' + currentTitle + ' (kept in this tab only).');
+  } catch (e) { setStatus('Could not save state: ' + e.message, true); }
+  updateButtons();
+});
+btnLoad.addEventListener('click', function () {
+  if (!nes || !savedState || typeof nes.fromJSON !== 'function') return;
+  try {
+    nes.fromJSON(JSON.parse(savedState));
+    paused = false;
+    setStatus('State loaded — ' + currentTitle);
+  } catch (e) { setStatus('Could not load state: ' + e.message, true); }
+  updateButtons();
+});
+updateButtons();
