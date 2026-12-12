@@ -102,9 +102,13 @@ your browser. Nothing a visitor drops in is uploaded or stored anywhere.
   `docs/vendor/JSNES-LICENSE.txt`). Source: https://github.com/bfirsh/jsnes
   Supported mappers: 0, 1, 2, 3, 4, 5, 7, 9, 11, 34, 38, 66, 71, 79, 94,
   118, 119, 140, 180, 240, 241.
-- Background art (`docs/assets/homage-heroes.webp`) is original pixel art
-  created for this page — generic 8-bit hero archetypes, no franchise
-  characters.
+- Background art is original pixel art created for this page — generic
+  8-bit hero archetypes, no franchise characters. Wider screens use the
+  animated homage heroes (`docs/assets/homage-heroes-anim.webp`, with
+  `docs/assets/homage-heroes.webp` as the reduced-motion static frame);
+  phones use the dedicated portrait composition
+  (`docs/assets/nes-phone-anim.webp`, with `docs/assets/nes-phone.webp`
+  as the reduced-motion static frame).
 - Shelf preview images (`docs/assets/previews/`):
   - Super Tilt Bro, Lan Master, Zooming Secretary, Lawn Mower, Chase, and
     Concentration Room: real gameplay screenshots captured by running the

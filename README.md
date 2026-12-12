@@ -49,6 +49,7 @@ in [CREDITS.md](CREDITS.md) and on the page itself.
 | 📼 **Bring your own cartridge** | Drop bar sits right above the shelf — drag & drop any `.nes` file, or tap to browse |
 | ⌨️ **Keyboard** | Arrows = D-pad, `Z` = B, `X` = A, `Enter` = Start, `Shift` = Select, `P` = pause; player 2 on `WASD` + `F`/`G` |
 | 📱 **Touch** | On-screen D-pad, A/B, Start/Select on phones and tablets |
+| 🖼️ **Era artwork** | Original animated 8-bit hero artwork — landscape on wider screens, dedicated portrait composition on phones |
 | ⛶ **Big screen** | Full-screen and theater modes, 4:3 kept, touch pad stays reachable |
 | 🔊 **Sound** | Original chiptune audio, mutable from the TV bar |
 | 💾 **Save states** | Save/load a state in the tab — it lives in memory only and is gone when you close it |
@@ -67,8 +68,10 @@ anywhere. Close the tab and everything is gone.
 
 - **[JSNES](https://github.com/bfirsh/jsnes) 3.1.0** (Apache License 2.0) does
   the emulation, bundled locally in `docs/vendor/` with its license text.
-- The background is original pixel art — a crowd of homage heroes drawn for
-  this page. No franchise characters, no borrowed art.
+- The background is original pixel art created for this page — an animated
+  crowd of homage heroes on wider screens, and a dedicated portrait 8-bit
+  lineup on phones (both animated, with static frames under
+  `prefers-reduced-motion`). No franchise characters, no borrowed art.
 - System fonts only, `prefers-reduced-motion` respected.
 - Pocket NES is a fan-made player and is not affiliated with Nintendo.
 
