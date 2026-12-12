@@ -50,7 +50,7 @@ in [CREDITS.md](CREDITS.md) and on the page itself.
 | ⌨️ **Keyboard** | Arrows = D-pad, `Z` = B, `X` = A, `Enter` = Start, `Shift` = Select, `P` = pause; player 2 on `WASD` + `F`/`G` |
 | 📱 **Touch** | On-screen D-pad, A/B, Start/Select on phones and tablets |
 | 🖼️ **Era artwork** | Original animated 8-bit hero artwork — landscape on wider screens, dedicated portrait composition on phones |
-| ⛶ **Big screen** | Full-screen and theater modes, 4:3 kept, touch pad stays reachable |
+| ⛶ **Big screen** | Full-screen and theater modes — the era artwork stays behind the TV in full screen, 4:3 kept, touch pad reachable |
 | 🔊 **Sound** | Original chiptune audio, mutable from the TV bar |
 | 💾 **Save states** | Save/load a state in the tab — it lives in memory only and is gone when you close it |
 | ⏸️ **Pause & reset** | From the TV bar, like a real console |
