@@ -81,6 +81,19 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
+## Roadmap
+
+Later, in no fixed order — each lands through its own PR:
+
+- **In-browser patcher** — drop your own ROM plus a fan patch (`.ips` / `.bps` /
+  `.ups`), and the page applies the patch locally in the tab and plays the
+  result. Nothing is uploaded; the base game always comes from the player.
+- **Pocket Retro (multi-console)** — more systems on one page (SNES and GBA
+  first), only after a layout is picked that keeps one console in focus at a
+  time instead of crowding everything together.
+- **Two-player netplay** — play with someone on a different machine, with a
+  phone-as-controller option.
+
 ## Makers
 
 If you made one of these games and want it added, changed, credited
