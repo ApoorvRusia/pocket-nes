@@ -193,6 +193,24 @@ h1 .nes{color:var(--gold)}
 }
 .sys{display:flex;flex-direction:column;gap:10px}
 .sys button{padding:8px 12px;font-size:11px;letter-spacing:2px;border-radius:20px}
+/* Portrait big-controls layout (approved mockup 2026-12-12):
+   SELECT/START/D-PAD-toggle move into one row above the play
+   controls (in fullscreen that row sits in the gap under the
+   screen), freeing the middle column so the D-pad grows
+   132→168px and A/B 70→92px, with a bigger A+B bridge pill.
+   Fluid caps keep narrow phones from overflowing. Landscape
+   keeps its own split layout below, untouched. */
+@media(pointer:coarse) and (orientation:portrait){
+ .touch{flex-wrap:wrap;row-gap:14px}
+ .touch .sys{order:-1;flex-direction:row;width:100%;gap:10px}
+ .touch .sys button{flex:1;min-height:44px;padding:10px 6px;font-size:12px;
+  letter-spacing:1px;white-space:nowrap}
+ .touch .dpad{width:min(168px,44vw);height:min(168px,44vw)}
+ .touch .dpad button span{font-size:21px}
+ .touch .dpad .diag span{font-size:18px}
+ .touch .ab{--ab-d:min(92px,24vw);--ab-off:calc(var(--ab-d)*.815)}
+ .touch .ab .ab-bridge{padding:5px 13px;border-radius:15px;font-size:13px;border-width:2px}
+}
 .credits{margin-top:40px;background:rgba(8,10,34,.85);border:3px solid rgba(255,255,255,.25)}
 .credits summary{cursor:pointer;list-style:none;padding:20px;font-size:15px;letter-spacing:4px;color:var(--gold);font-weight:700}
 .credits summary::-webkit-details-marker{display:none}
@@ -265,16 +283,17 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
 @media(pointer:coarse) and (orientation:portrait){
  #playCol:fullscreen,#playCol:-webkit-full-screen,.maximized{padding:8px 0;overflow:hidden}
  #playCol:fullscreen .tv,#playCol:-webkit-full-screen .tv,.maximized .tv{
-  width:min(100%,calc((100dvh - 215px)*4/3 + 16px));min-width:0;
-  /* Screen pushed up about halfway toward the top, controls stay
-     exactly where they were: the negative top margin and equal
-     positive bottom margin cancel in the centered column, so only
-     the TV moves and the gap between TV and controls grows by the
-     shift. Shift = current centered top offset minus a 92px top
-     margin, clamped at 0 on short screens. TV height ≈
-     (width-16)*3/4 + 64 (chrome row); column extras are the 10px
-     touch margin + 134px pad height. */
-  --tv-up:max(0px,calc((100dvh - ((min(100vw,calc((100dvh - 215px)*4/3 + 16px)) - 16px)*.75 + 64px) - 144px)/2 - 92px));
+  width:min(100%,calc((100dvh - 307px)*4/3 + 16px));min-width:0;
+  /* Screen pushed up about halfway toward the top: the negative
+     top margin and equal positive bottom margin cancel in the
+     centered column, so only the TV moves. The SELECT/START/
+     D-PAD row rides at the top of the touch block, in the gap
+     under the screen. Shift = current centered top offset minus
+     a 92px top margin, clamped at 0 on short screens. TV height
+     ≈ (width-16)*3/4 + 64 (chrome row); column extras are the
+     10px touch margin + 226px touch height (44px sys row + 14px
+     row gap + 168px pad). */
+  --tv-up:max(0px,calc((100dvh - ((min(100vw,calc((100dvh - 307px)*4/3 + 16px)) - 16px)*.75 + 64px) - 236px)/2 - 92px));
   margin-top:calc(-1*var(--tv-up));margin-bottom:var(--tv-up)}
  #playCol:fullscreen .touch,.maximized .touch{padding:0 14px}
 }
@@ -429,6 +448,6 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
   </footer>
 </main>
 <script src="vendor/jsnes.min.js"></script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
