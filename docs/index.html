@@ -98,6 +98,17 @@ h1 .nes{color:var(--gold)}
 .controls{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;color:var(--dim);font-size:12.5px}
 .controls span{background:rgba(0,0,0,.62);border:2px solid rgba(255,255,255,.22);padding:7px 12px;letter-spacing:1px}
 .controls b{color:#fff}
+
+/* Desktop keyboard hints (2026-12-13): touch pad is hidden on
+   fine-pointer devices, so the keys must be visible right under
+   the console — not only in the footer below the fold. Hidden on
+   coarse pointers (touch pad is the control there) and in
+   fullscreen (layout space belongs to the game). */
+.kbd-hints{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;color:var(--dim);font-size:12.5px}
+.kbd-hints span{background:rgba(0,0,0,.62);border:2px solid rgba(255,255,255,.22);padding:7px 12px;letter-spacing:1px}
+.kbd-hints b{color:#fff}
+@media(pointer:coarse){.kbd-hints{display:none}}
+#playCol:fullscreen .kbd-hints,#playCol:-webkit-full-screen .kbd-hints,.maximized .kbd-hints{display:none}
 .touch{display:none;margin-top:18px;justify-content:space-between;align-items:center;gap:12px;
  max-width:640px;margin-left:auto;margin-right:auto;user-select:none;-webkit-user-select:none;touch-action:none}
 @media(pointer:coarse){.touch{display:flex}}
@@ -389,6 +400,10 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
         </div>
       </div>
       <p class="status" id="status" role="status">Pick a game from the shelf, or drop in your own .nes file.</p>
+      <div class="kbd-hints" aria-label="Keyboard controls">
+        <span><b>← ↑ ↓ →</b> D-PAD</span><span><b>Z</b> B BUTTON</span><span><b>X</b> A BUTTON</span>
+        <span><b>ENTER</b> START</span><span><b>SHIFT</b> SELECT</span><span><b>P</b> PAUSE</span><span><b>P2:</b> WASD + F/G</span>
+      </div>
 
       <div class="touch" aria-label="Touch controls">
         <div class="dpad" id="dpad">
