@@ -100,9 +100,17 @@ h1 .nes{color:var(--gold)}
 .dpad{display:grid;grid-template-columns:52px 52px 52px;grid-template-rows:52px 52px 52px}
 .dpad button,.ab button,.sys button{font:inherit;color:#fff;background:rgba(20,20,32,.85);
  border:3px solid rgba(255,255,255,.4);cursor:pointer}
-.dpad button:active,.ab button:active,.sys button:active{background:var(--red)}
+.dpad button:active,.ab button:active,.sys button:active,.touch button.pressed{background:var(--red)}
 .dpad .up{grid-column:2}.dpad .left{grid-column:1;grid-row:2}.dpad .mid{grid-column:2;grid-row:2;background:rgba(20,20,32,.5)}
 .dpad .right{grid-column:3;grid-row:2}.dpad .down{grid-column:2;grid-row:3}
+/* Diagonal corner zones: only live in 8-way mode, so 4-way play is
+   exactly as before. One corner touch sends both directions (Contra). */
+.dpad .diag{visibility:hidden;pointer-events:none;background:rgba(20,20,32,.55);
+ border-color:rgba(255,255,255,.22);color:var(--gold);font-size:15px}
+.dpad.dpad8 .diag{visibility:visible;pointer-events:auto}
+.dpad .ul{grid-column:1;grid-row:1}.dpad .ur{grid-column:3;grid-row:1}
+.dpad .dl{grid-column:1;grid-row:3}.dpad .dr{grid-column:3;grid-row:3}
+.sys .dpad-toggle[aria-pressed="true"]{background:var(--red);border-color:var(--gold)}
 .ab{display:flex;gap:14px;align-items:flex-end}
 .ab button{width:68px;height:68px;border-radius:50%;background:rgba(140,0,18,.9);font-size:20px;font-weight:700}
 .ab .b{margin-bottom:26px}
@@ -204,16 +212,22 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
       <p class="status" id="status" role="status">Pick a game from the shelf, or drop in your own .nes file.</p>
 
       <div class="touch" aria-label="Touch controls">
-        <div class="dpad">
+        <div class="dpad" id="dpad">
+          <button class="diag ul" data-btn="UP+LEFT" aria-label="Up-left diagonal">↖</button>
           <button class="up" data-btn="UP" aria-label="Up">▲</button>
+          <button class="diag ur" data-btn="UP+RIGHT" aria-label="Up-right diagonal">↗</button>
           <button class="left" data-btn="LEFT" aria-label="Left">◀</button>
           <span class="mid"></span>
           <button class="right" data-btn="RIGHT" aria-label="Right">▶</button>
+          <button class="diag dl" data-btn="DOWN+LEFT" aria-label="Down-left diagonal">↙</button>
           <button class="down" data-btn="DOWN" aria-label="Down">▼</button>
+          <button class="diag dr" data-btn="DOWN+RIGHT" aria-label="Down-right diagonal">↘</button>
         </div>
         <div class="sys">
           <button data-btn="SELECT">SELECT</button>
           <button data-btn="START">START</button>
+          <button class="dpad-toggle" id="dpadToggle" type="button" aria-pressed="false"
+            title="8-way adds diagonal corner zones to the D-pad">D-PAD 4-WAY</button>
         </div>
         <div class="ab">
           <button class="b" data-btn="B" aria-label="B button">B</button>
@@ -260,7 +274,7 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
     </div>
    </details>
   </section>
-  <p class="credits-short"><b>Privacy:</b> this page stores nothing — no accounts, no tracking,
+  <p class="credits-short"><b>Privacy:</b> this page stores nothing but your D-pad 4/8-way preference — no accounts, no tracking,
   zero external requests. Fan-made player, not affiliated with Nintendo.
   Full credits in <a href="https://github.com/ApoorvRusia/pocket-nes/blob/main/CREDITS.md">CREDITS.md</a>.</p>
 
@@ -270,6 +284,6 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
   </footer>
 </main>
 <script src="vendor/jsnes.min.js"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

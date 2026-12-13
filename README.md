@@ -48,7 +48,7 @@ in [CREDITS.md](CREDITS.md) and on the page itself.
 | 🖼️ **Preview shelf** | Every card shows the game at a glance — real screenshots for playable games |
 | 📼 **Bring your own cartridge** | Drop bar sits right above the shelf — drag & drop any `.nes` file, or tap to browse |
 | ⌨️ **Keyboard** | Arrows = D-pad, `Z` = B, `X` = A, `Enter` = Start, `Shift` = Select, `P` = pause; player 2 on `WASD` + `F`/`G` |
-| 📱 **Touch** | On-screen D-pad, A/B, Start/Select on phones and tablets |
+| 📱 **Touch** | On-screen D-pad, A/B, Start/Select on phones and tablets — D-pad toggles 4-way / 8-way (diagonal corner zones for run-and-gun aim), choice remembered on the device |
 | 🖼️ **Era artwork** | Original animated 8-bit hero artwork — landscape on wider screens, dedicated portrait composition on phones |
 | ⛶ **Big screen** | Full-screen and theater modes — the era artwork stays behind the TV in full screen, 4:3 kept, touch pad reachable |
 | 🔊 **Sound** | Original chiptune audio, mutable from the TV bar |
@@ -57,7 +57,8 @@ in [CREDITS.md](CREDITS.md) and on the page itself.
 
 ## Privacy by design
 
-This page stores no information. It's a fully static site: no backend, no
+This page stores no information beyond your D-pad 4/8-way preference
+(one `localStorage` value, written only when you toggle it). It's a fully static site: no backend, no
 accounts, no analytics, no tracking, no session replay, and **zero external
 requests** — the emulator, art, and games are all bundled in this repo and
 served from the same origin. A cartridge you drop in lives only in your
