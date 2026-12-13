@@ -281,21 +281,33 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
   content:attr(data-short);font-size:11px;letter-spacing:1px}
 }
 @media(pointer:coarse) and (orientation:portrait){
- #playCol:fullscreen,#playCol:-webkit-full-screen,.maximized{padding:8px 0;overflow:hidden}
+ #playCol:fullscreen,#playCol:-webkit-full-screen,.maximized{padding:8px 0;overflow:hidden;
+  /* Shift = current centered top offset minus a 92px top margin,
+     clamped at 0 on short screens. TV height ≈ (width-16)*3/4 + 64
+     (chrome row); column extras are the 10px touch margin + 226px
+     touch height (44px sys row + 14px row gap + 168px pad).
+     Defined on the column so the sys row below can read it too. */
+  --tv-up:max(0px,calc((100dvh - ((min(100vw,calc((100dvh - 307px)*4/3 + 16px)) - 16px)*.75 + 64px) - 236px)/2 - 92px))}
  #playCol:fullscreen .tv,#playCol:-webkit-full-screen .tv,.maximized .tv{
   width:min(100%,calc((100dvh - 307px)*4/3 + 16px));min-width:0;
   /* Screen pushed up about halfway toward the top: the negative
      top margin and equal positive bottom margin cancel in the
-     centered column, so only the TV moves. The SELECT/START/
-     D-PAD row rides at the top of the touch block, in the gap
-     under the screen. Shift = current centered top offset minus
-     a 92px top margin, clamped at 0 on short screens. TV height
-     ≈ (width-16)*3/4 + 64 (chrome row); column extras are the
-     10px touch margin + 226px touch height (44px sys row + 14px
-     row gap + 168px pad). */
-  --tv-up:max(0px,calc((100dvh - ((min(100vw,calc((100dvh - 307px)*4/3 + 16px)) - 16px)*.75 + 64px) - 236px)/2 - 92px));
+     centered column, so only the TV moves. */
   margin-top:calc(-1*var(--tv-up));margin-bottom:var(--tv-up)}
  #playCol:fullscreen .touch,.maximized .touch{padding:0 14px}
+ /* SELECT/START/D-PAD row hugs the screen (Apoorv's spacing tweak):
+    pulled up out of the gap so it sits ~12px under the TV chrome,
+    leaving a clear gap between that row and the play controls
+    below, whose positions don't move (equal bottom margin cancels
+    in the touch block). The pull is capped by --tv-up, the slack
+    the halfway screen created, so on short screens where the row
+    already sits ~10px under the TV it doesn't move at all and
+    never overlaps the chrome. Fullscreen only: in the normal page
+    the status line sits in that space. */
+ #playCol:fullscreen .touch .sys,#playCol:-webkit-full-screen .touch .sys,
+ .maximized .touch .sys{
+  margin-top:calc(-1*min(64px,var(--tv-up)));
+  margin-bottom:min(64px,var(--tv-up))}
 }
 @media(pointer:coarse) and (orientation:landscape){
  /* SELECT/START sit at the top, clear of the D-pad's down button
