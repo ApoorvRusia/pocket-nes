@@ -155,6 +155,14 @@ h1 .nes{color:var(--gold)}
  background:rgba(140,0,18,.9);font-size:calc(var(--ab-d)*.3);font-weight:700}
 .ab .b{left:0;bottom:0}
 .ab .a{right:0;top:0}
+/* Bridge hint in the gap between the faces: touch there presses A+B
+   together (one-thumb hold-B + tap-A). Dim until the bridge is live. */
+.ab .ab-bridge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ z-index:2;pointer-events:none;padding:2px 7px;border-radius:10px;
+ border:1.5px solid rgba(255,255,255,.35);background:rgba(8,10,34,.55);
+ color:rgba(255,255,255,.65);font-size:10px;font-weight:700;letter-spacing:1px}
+.ab .ab-bridge.active{border-color:var(--gold);color:var(--gold);
+ background:rgba(140,0,18,.9);box-shadow:0 0 10px rgba(255,200,60,.55)}
 @media(pointer:coarse) and (orientation:landscape){
  .ab{--ab-d:86px;--ab-off:70px}
 }
@@ -343,6 +351,7 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
         <div class="ab">
           <button class="b" data-btn="B" aria-label="B button">B</button>
           <button class="a" data-btn="A" aria-label="A button">A</button>
+          <span class="ab-bridge" aria-hidden="true">A+B</span>
         </div>
       </div>
     </div>
@@ -395,6 +404,6 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
   </footer>
 </main>
 <script src="vendor/jsnes.min.js"></script>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

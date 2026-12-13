@@ -475,40 +475,53 @@ dpadEl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
    from A onto B presses B and releases A (unless another touch holds
    it — touchSet refcounts); sliding off both releases, sliding back
    re-presses. Hit radius is a touch wider than the button face so the
-   diagonal handoff is direct, with the nearer center winning. */
+   diagonal handoff is direct, with the nearer center winning.
+   Bridge zone: the band between the faces where the thumb is within
+   AB_BRIDGE_R diameters of BOTH centers presses A and B together —
+   one thumb holds B firing, rolls into the bridge to add A (jump),
+   rolls back to release A only. Pure aim at a button center is well
+   outside the other button's bridge radius, so no accidental doubles. */
+var AB_BRIDGE_R = 0.72; /* bridge radius, in button diameters */
 var abEl = document.querySelector('.touch .ab');
-var abPointers = new Map(); /* pointerId -> btn or null */
-function abBtnAt(x, y) {
-  var best = null, bestDist = Infinity;
+var abPointers = new Map(); /* pointerId -> [btn, ...] */
+function abBtnsAt(x, y) {
+  var hits = [], best = null, bestDist = Infinity;
   abEl.querySelectorAll('[data-btn]').forEach(function (el) {
     var r = el.getBoundingClientRect();
     var dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
     var dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist <= r.width * AB_BRIDGE_R) hits.push(el.getAttribute('data-btn'));
     if (dist <= r.width * 0.58 && dist < bestDist) {
       best = el.getAttribute('data-btn'); bestDist = dist;
     }
   });
-  return best;
+  if (hits.length > 1) return hits; /* bridge: both buttons */
+  return best ? [best] : [];
 }
 function abHighlight() {
   abEl.querySelectorAll('[data-btn]').forEach(function (el) {
     el.classList.toggle('pressed', (touchHeld[el.getAttribute('data-btn')] || 0) > 0);
   });
+  var bridge = abEl.querySelector('.ab-bridge');
+  if (bridge) {
+    var active = false;
+    abPointers.forEach(function (btns) { if (btns.length > 1) active = true; });
+    bridge.classList.toggle('active', active);
+  }
 }
 function abUpdate(id, x, y) {
   if (!abPointers.has(id)) return;
-  var btn = abBtnAt(x, y), old = abPointers.get(id);
-  if (btn === old) return;
-  if (old) touchSet(old, false);
-  if (btn) touchSet(btn, true);
-  abPointers.set(id, btn);
+  var btns = abBtnsAt(x, y), old = abPointers.get(id);
+  old.forEach(function (b) { if (btns.indexOf(b) < 0) touchSet(b, false); });
+  btns.forEach(function (b) { if (old.indexOf(b) < 0) touchSet(b, true); });
+  abPointers.set(id, btns);
   abHighlight();
 }
 abEl.addEventListener('pointerdown', function (e) {
   e.preventDefault();
   ensureAudio();
   try { abEl.setPointerCapture(e.pointerId); } catch (err) {}
-  abPointers.set(e.pointerId, null);
+  abPointers.set(e.pointerId, []);
   abUpdate(e.pointerId, e.clientX, e.clientY);
 });
 abEl.addEventListener('pointermove', function (e) {
@@ -520,8 +533,8 @@ abEl.addEventListener('pointermove', function (e) {
 function abRelease(e) {
   if (!abPointers.has(e.pointerId)) return;
   e.preventDefault();
-  var btn = abPointers.get(e.pointerId);
-  if (btn) touchSet(btn, false);
+  var btns = abPointers.get(e.pointerId);
+  btns.forEach(function (b) { touchSet(b, false); });
   abPointers.delete(e.pointerId);
   abHighlight();
 }
