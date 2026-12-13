@@ -337,14 +337,17 @@ document.addEventListener('keyup', function (e) {
   e.preventDefault();
   press(btn2, false, 2);
 });
-/* Touch pad. D-pad is 4-way by default; the D-PAD toggle switches to
-   8-way, where the corner zones send both directions from one touch
+/* Touch pad. The D-pad is a quadrant pad: four wedges meeting at the
+   center (eight in 8-way mode), so the thumb slides between directions
+   without lifting. 4-way is the default; the D-PAD toggle switches to
+   8-way, where diagonal wedges send both directions from one touch
    (diagonal aim in run-and-gun games). The choice is the only thing
    this page stores, and only once the visitor toggles it. */
 var dpadEl = document.getElementById('dpad');
 var dpadToggle = document.getElementById('dpadToggle');
 var dpad8 = false;
 try { dpad8 = localStorage.getItem('pocket-nes-dpad') === '8'; } catch (e) {}
+var dpadPointers = new Map(); /* pointerId -> {btn, x, y} on the pad */
 function applyDpadMode() {
   dpadEl.classList.toggle('dpad8', dpad8);
   dpadToggle.textContent = dpad8 ? 'D-PAD 8-WAY' : 'D-PAD 4-WAY';
@@ -354,6 +357,8 @@ dpadToggle.addEventListener('click', function () {
   dpad8 = !dpad8;
   try { localStorage.setItem('pocket-nes-dpad', dpad8 ? '8' : '4'); } catch (e) {}
   applyDpadMode();
+  /* A thumb already on the pad re-reads its wedge in the new mode. */
+  dpadPointers.forEach(function (p, id) { dpadUpdate(id, p.x, p.y); });
   dpadToggle.blur();
 });
 applyDpadMode();
@@ -371,7 +376,81 @@ function touchSet(btn, down) {
     if (el) el.classList.toggle('pressed', n > 0);
   });
 }
+/* Quadrant wedge for a point on the pad: angle from center picks the
+   wedge; inside the small center dead zone no direction fires, so a
+   resting thumb stays neutral. Returns e.g. 'UP' or 'UP+RIGHT', or
+   null in the dead zone / off the pad. */
+function dpadWedgeAt(x, y) {
+  var r = dpadEl.getBoundingClientRect();
+  var dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
+  var dead = Math.min(r.width, r.height) * 0.13;
+  if (dx * dx + dy * dy < dead * dead) return null;
+  if (x < r.left || x > r.right || y < r.top || y > r.bottom) return null;
+  var deg = Math.atan2(-dy, dx) * 180 / Math.PI; /* 0=right, 90=up */
+  if (deg < 0) deg += 360;
+  if (!dpad8) {
+    if (deg < 45 || deg >= 315) return 'RIGHT';
+    if (deg < 135) return 'UP';
+    if (deg < 225) return 'LEFT';
+    return 'DOWN';
+  }
+  var wedges = ['RIGHT', 'UP+RIGHT', 'UP', 'UP+LEFT',
+                'LEFT', 'DOWN+LEFT', 'DOWN', 'DOWN+RIGHT'];
+  return wedges[Math.floor(((deg + 22.5) % 360) / 45)];
+}
+function dpadHighlight() {
+  var active = {};
+  dpadPointers.forEach(function (p) { if (p.btn) active[p.btn] = true; });
+  dpadEl.querySelectorAll('button').forEach(function (el) {
+    el.classList.toggle('wedge-active', !!active[el.getAttribute('data-btn')]);
+  });
+}
+function dpadUpdate(id, x, y) {
+  var p = dpadPointers.get(id);
+  if (!p) return;
+  p.x = x; p.y = y;
+  var btn = dpadWedgeAt(x, y);
+  if (btn !== p.btn) {
+    /* Diff the parts so sliding diagonal -> cardinal (or back) never
+       drops the shared direction for a frame. */
+    var oldParts = p.btn ? p.btn.split('+') : [];
+    var newParts = btn ? btn.split('+') : [];
+    oldParts.forEach(function (part) {
+      if (newParts.indexOf(part) < 0) touchSet(part, false);
+    });
+    newParts.forEach(function (part) {
+      if (oldParts.indexOf(part) < 0) touchSet(part, true);
+    });
+    p.btn = btn;
+    dpadHighlight();
+  }
+}
+dpadEl.addEventListener('pointerdown', function (e) {
+  e.preventDefault();
+  ensureAudio();
+  try { dpadEl.setPointerCapture(e.pointerId); } catch (err) {}
+  dpadPointers.set(e.pointerId, {btn: null, x: e.clientX, y: e.clientY});
+  dpadUpdate(e.pointerId, e.clientX, e.clientY);
+});
+dpadEl.addEventListener('pointermove', function (e) {
+  if (dpadPointers.has(e.pointerId)) {
+    e.preventDefault();
+    dpadUpdate(e.pointerId, e.clientX, e.clientY);
+  }
+});
+function dpadRelease(e) {
+  var p = dpadPointers.get(e.pointerId);
+  if (!p) return;
+  e.preventDefault();
+  if (p.btn) touchSet(p.btn, false);
+  dpadPointers.delete(e.pointerId);
+  dpadHighlight();
+}
+dpadEl.addEventListener('pointerup', dpadRelease);
+dpadEl.addEventListener('pointercancel', dpadRelease);
+dpadEl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 document.querySelectorAll('.touch [data-btn]').forEach(function (el) {
+  if (el.closest('.dpad')) return; /* pad handled by wedge tracking above */
   var btn = el.getAttribute('data-btn');
   var held = false;
   function on(e) {

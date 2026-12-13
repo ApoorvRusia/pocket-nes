@@ -28,7 +28,7 @@ body{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(
  .art-window{display:block;height:clamp(150px,24vh,220px)}
  /* Touch pad must shrink on phones or it overflows 390px screens */
  .touch{gap:6px}
- .touch .dpad{grid-template-columns:44px 44px 44px;grid-template-rows:44px 44px 44px}
+ .touch .dpad{width:132px;height:132px}
  /* Bigger A/B even in the crowded portrait row: the tighter diagonal
     cluster (below) is barely wider than the old pair. */
  .touch .ab{--ab-d:70px;--ab-off:57px}
@@ -98,19 +98,60 @@ h1 .nes{color:var(--gold)}
 .touch{display:none;margin-top:18px;justify-content:space-between;align-items:center;gap:12px;
  max-width:640px;margin-left:auto;margin-right:auto;user-select:none;-webkit-user-select:none;touch-action:none}
 @media(pointer:coarse){.touch{display:flex}}
-.dpad{display:grid;grid-template-columns:52px 52px 52px;grid-template-rows:52px 52px 52px}
-.dpad button,.ab button,.sys button{font:inherit;color:#fff;background:rgba(20,20,32,.85);
+.ab button,.sys button{font:inherit;color:#fff;background:rgba(20,20,32,.85);
  border:3px solid rgba(255,255,255,.4);cursor:pointer}
-.dpad button:active,.ab button:active,.sys button:active,.touch button.pressed{background:var(--red)}
-.dpad .up{grid-column:2}.dpad .left{grid-column:1;grid-row:2}.dpad .mid{grid-column:2;grid-row:2;background:rgba(20,20,32,.5)}
-.dpad .right{grid-column:3;grid-row:2}.dpad .down{grid-column:2;grid-row:3}
-/* Diagonal corner zones: only live in 8-way mode, so 4-way play is
-   exactly as before. One corner touch sends both directions (Contra). */
-.dpad .diag{visibility:hidden;pointer-events:none;background:rgba(20,20,32,.55);
- border-color:rgba(255,255,255,.22);color:var(--gold);font-size:15px}
-.dpad.dpad8 .diag{visibility:visible;pointer-events:auto}
-.dpad .ul{grid-column:1;grid-row:1}.dpad .ur{grid-column:3;grid-row:1}
-.dpad .dl{grid-column:1;grid-row:3}.dpad .dr{grid-column:3;grid-row:3}
+.ab button:active,.sys button:active,.touch .ab button.pressed,.touch .sys button.pressed{background:var(--red)}
+/* Quadrant D-pad: four wedges meeting at the center point (eight in
+   8-way mode), no dead center square — the thumb slides between
+   directions without lifting. app.js reads the touch angle from the
+   pad center; the buttons are the wedge visuals + highlights. A small
+   center dead zone (the .mid circle) keeps a resting thumb neutral. */
+.dpad{position:relative;width:156px;height:156px;flex:none;border-radius:18px;
+ background:rgba(20,20,32,.85);border:3px solid rgba(255,255,255,.4);
+ touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+.dpad button{position:absolute;inset:0;width:100%;height:100%;border:none;color:#fff;
+ background:rgba(255,255,255,.05);pointer-events:none}
+.dpad button span{position:absolute;transform:translate(-50%,-50%);font-size:17px;
+ text-shadow:0 1px 4px rgba(0,0,0,.9)}
+.dpad .up{clip-path:polygon(0 0,100% 0,50% 50%)}
+.dpad .right{clip-path:polygon(100% 0,100% 100%,50% 50%)}
+.dpad .down{clip-path:polygon(100% 100%,0 100%,50% 50%)}
+.dpad .left{clip-path:polygon(0 100%,0 0,50% 50%)}
+.dpad .up span{left:50%;top:17%}
+.dpad .right span{left:83%;top:50%}
+.dpad .down span{left:50%;top:83%}
+.dpad .left span{left:17%;top:50%}
+/* Wedge boundary lines (the diagonals; 8-way adds the cardinals) */
+.dpad::before,.dpad::after{content:"";position:absolute;left:50%;top:50%;
+ width:150%;height:2px;background:rgba(255,255,255,.32);pointer-events:none;z-index:2}
+.dpad::before{transform:translate(-50%,-50%) rotate(45deg)}
+.dpad::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.dpad .mid{position:absolute;left:50%;top:50%;width:34px;height:34px;z-index:3;
+ transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+ background:rgba(10,10,20,.92);border:2px solid rgba(255,255,255,.45)}
+.dpad .mid::before,.dpad .mid::after{content:"";position:absolute;left:50%;top:50%;
+ background:rgba(255,255,255,.32);display:none}
+.dpad.dpad8 .mid::before{display:block;width:2px;height:460%;transform:translate(-50%,-50%)}
+.dpad.dpad8 .mid::after{display:block;width:460%;height:2px;transform:translate(-50%,-50%)}
+.dpad button.pressed,.dpad button.wedge-active{background:var(--red)}
+/* Diagonal wedges: only in 8-way mode, where every wedge narrows to
+   45° — one corner touch sends both directions (Contra aim). */
+.dpad .diag{visibility:hidden;background:rgba(255,255,255,.02);
+ color:var(--gold)}
+.dpad .diag span{font-size:15px}
+.dpad.dpad8 .diag{visibility:visible}
+.dpad.dpad8 .up{clip-path:polygon(29.3% 0,70.7% 0,50% 50%)}
+.dpad.dpad8 .right{clip-path:polygon(100% 29.3%,100% 70.7%,50% 50%)}
+.dpad.dpad8 .down{clip-path:polygon(70.7% 100%,29.3% 100%,50% 50%)}
+.dpad.dpad8 .left{clip-path:polygon(0 70.7%,0 29.3%,50% 50%)}
+.dpad .ul{clip-path:polygon(0 0,29.3% 0,50% 50%,0 29.3%)}
+.dpad .ur{clip-path:polygon(70.7% 0,100% 0,100% 29.3%,50% 50%)}
+.dpad .dr{clip-path:polygon(100% 70.7%,100% 100%,70.7% 100%,50% 50%)}
+.dpad .dl{clip-path:polygon(0 100%,0 70.7%,50% 50%,29.3% 100%)}
+.dpad .ul span{left:16%;top:16%}
+.dpad .ur span{left:84%;top:16%}
+.dpad .dr span{left:84%;top:84%}
+.dpad .dl span{left:16%;top:84%}
 .sys .dpad-toggle[aria-pressed="true"]{background:var(--red);border-color:var(--gold)}
 /* A/B as a diagonal cluster (B lower-left, A upper-right, SNES-style):
    centers ~1.15 diameters apart along the diagonal, so one thumb rolls
@@ -293,21 +334,21 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
 
       <div class="touch" aria-label="Touch controls">
         <div class="dpad" id="dpad">
-          <button class="diag ul" data-btn="UP+LEFT" aria-label="Up-left diagonal">↖</button>
-          <button class="up" data-btn="UP" aria-label="Up">▲</button>
-          <button class="diag ur" data-btn="UP+RIGHT" aria-label="Up-right diagonal">↗</button>
-          <button class="left" data-btn="LEFT" aria-label="Left">◀</button>
+          <button class="diag ul" data-btn="UP+LEFT" aria-label="Up-left diagonal"><span>↖</span></button>
+          <button class="up" data-btn="UP" aria-label="Up"><span>▲</span></button>
+          <button class="diag ur" data-btn="UP+RIGHT" aria-label="Up-right diagonal"><span>↗</span></button>
+          <button class="left" data-btn="LEFT" aria-label="Left"><span>◀</span></button>
           <span class="mid"></span>
-          <button class="right" data-btn="RIGHT" aria-label="Right">▶</button>
-          <button class="diag dl" data-btn="DOWN+LEFT" aria-label="Down-left diagonal">↙</button>
-          <button class="down" data-btn="DOWN" aria-label="Down">▼</button>
-          <button class="diag dr" data-btn="DOWN+RIGHT" aria-label="Down-right diagonal">↘</button>
+          <button class="right" data-btn="RIGHT" aria-label="Right"><span>▶</span></button>
+          <button class="diag dl" data-btn="DOWN+LEFT" aria-label="Down-left diagonal"><span>↙</span></button>
+          <button class="down" data-btn="DOWN" aria-label="Down"><span>▼</span></button>
+          <button class="diag dr" data-btn="DOWN+RIGHT" aria-label="Down-right diagonal"><span>↘</span></button>
         </div>
         <div class="sys">
           <button data-btn="SELECT">SELECT</button>
           <button data-btn="START">START</button>
           <button class="dpad-toggle" id="dpadToggle" type="button" aria-pressed="false"
-            title="8-way adds diagonal corner zones to the D-pad">D-PAD 4-WAY</button>
+            title="8-way splits the quadrant D-pad into eight wedges with diagonals">D-PAD 4-WAY</button>
         </div>
         <div class="ab">
           <button class="b" data-btn="B" aria-label="B button">B</button>
