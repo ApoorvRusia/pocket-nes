@@ -481,7 +481,14 @@ dpadEl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
    one thumb holds B firing, rolls into the bridge to add A (jump),
    rolls back to release A only. Pure aim at a button center is well
    outside the other button's bridge radius, so no accidental doubles. */
-var AB_BRIDGE_R = 0.72; /* bridge radius, in button diameters */
+var AB_BRIDGE_R = 0.72; /* bridge radius, in button diameters (landscape) */
+var AB_BRIDGE_R_PORTRAIT = 0.78; /* wider bridge with the bigger portrait cluster:
+   pure center aim (other center 1.15d away) and a 30% roll (0.81d) still
+   don't trigger; A joins from ~32% of the roll toward it */
+function abBridgeR() {
+  return window.matchMedia('(pointer:coarse) and (orientation:portrait)').matches
+    ? AB_BRIDGE_R_PORTRAIT : AB_BRIDGE_R;
+}
 var abEl = document.querySelector('.touch .ab');
 var abPointers = new Map(); /* pointerId -> [btn, ...] */
 function abBtnsAt(x, y) {
@@ -490,7 +497,7 @@ function abBtnsAt(x, y) {
     var r = el.getBoundingClientRect();
     var dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
     var dist = Math.sqrt(dx * dx + dy * dy);
-    if (dist <= r.width * AB_BRIDGE_R) hits.push(el.getAttribute('data-btn'));
+    if (dist <= r.width * abBridgeR()) hits.push(el.getAttribute('data-btn'));
     if (dist <= r.width * 0.58 && dist < bestDist) {
       best = el.getAttribute('data-btn'); bestDist = dist;
     }
