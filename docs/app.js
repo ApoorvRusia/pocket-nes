@@ -1,5 +1,132 @@
 'use strict';
-/* Pocket NES player — JSNES (MIT) bundled in vendor/. No external requests. */
+/* Pocket NES player — JSNES (Apache-2.0) bundled in vendor/. No external
+   requests. Nothing is persisted by the intro or background code. */
+
+/* ---------- era background + room-entry intro ----------
+   Same pattern as the Pocket Retro NES room: phones get the dedicated
+   portrait art, wider screens the landscape homage heroes — never
+   both. Decode-before-swap: the visible background only changes once
+   the new art has actually loaded, so a slow or failed animated WebP
+   never leaves a broken-image icon or a solid page. The fast static
+   frame paints first, then the animated art swaps in when decoded;
+   if the animated file fails, the static frame stays. Reduced motion
+   keeps the static frame and never sees the intro. */
+var bgImg = document.getElementById('bgImg');
+var introImg = document.getElementById('introImg');
+var roomIntro = document.getElementById('roomIntro');
+var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+var phoneScreen = window.matchMedia('(max-width: 640px)');
+/* Versioned asset URL: a stale/partial cached copy of the animated
+   art on a phone must not stick — bump with the app.js cache-bust. */
+var BG_V = '?v=11';
+function bgUrl(key) { return 'assets/' + key + '.webp' + BG_V; }
+var bgKey = null, bgToken = 0;
+var bgReady = Promise.resolve(false); /* resolves on first art paint */
+function loadBg(key) {
+  return new Promise(function (resolve) {
+    var im = new Image();
+    im.onload = function () {
+      (im.decode ? im.decode().catch(function () {}) : Promise.resolve())
+        .then(function () { resolve(true); });
+    };
+    im.onerror = function () { resolve(false); };
+    im.src = bgUrl(key);
+  });
+}
+function applyBg(key) {
+  bgImg.src = bgUrl(key);
+  bgImg.classList.add('loaded');
+  /* Fullscreen + intro carry the same artwork; same URL, so they
+     reuse the already-loaded asset. */
+  document.documentElement.style.setProperty(
+    '--fs-bg', 'url("' + bgUrl(key) + '")');
+  if (introImg) introImg.src = bgUrl(key);
+}
+function setBackground() {
+  var anim = !reducedMotion.matches;
+  var base = phoneScreen.matches ? 'nes-phone' : 'homage-heroes';
+  var key = base + (anim ? '-anim' : '');
+  if (bgKey === key) return bgReady;
+  bgKey = key;
+  var token = ++bgToken;
+  bgReady = (async function () {
+    if (anim) {
+      /* Paint the fast static frame first so the intro never plays
+         over a blank page on a cold cache, then swap the animated
+         art in when it has decoded. */
+      var animLoad = loadBg(key);
+      if (await loadBg(base)) {
+        if (token === bgToken) applyBg(base);
+        animLoad.then(function (ok) {
+          if (ok && token === bgToken) applyBg(key);
+        });
+        return true;
+      }
+      var ok = await animLoad;
+      if (ok && token === bgToken) applyBg(key);
+      return ok;
+    }
+    var okStatic = await loadBg(key);
+    if (okStatic && token === bgToken) applyBg(key);
+    return okStatic;
+  })();
+  return bgReady;
+}
+
+/* Entry intro: era art full-bleed, POCKET NES pops, INSERT COIN
+   blinks, TV scales in ~0.68s, controls/shelf settle ~0.82s, done
+   at 1.25s. Tap anywhere skips; reduced motion never sees it. Game
+   boot is unaffected — the intro only plays on page entry. */
+var introTimer = null, introDoneTimer = null, introSeq = 0;
+function finishIntro() {
+  introSeq++; /* cancel a pending intro still waiting on art */
+  if (introTimer) { clearTimeout(introTimer); introTimer = null; }
+  document.body.classList.remove('intro-playing');
+  if (roomIntro.hidden) return;
+  roomIntro.classList.remove('playing');
+  roomIntro.classList.add('done');
+  if (introDoneTimer) clearTimeout(introDoneTimer);
+  introDoneTimer = setTimeout(function () {
+    roomIntro.hidden = true;
+    roomIntro.classList.remove('done');
+  }, 170);
+}
+async function playIntro() {
+  if (reducedMotion.matches) return;
+  var seq = ++introSeq;
+  /* The art is the intro: don't start the clock until the first
+     frame has loaded/decoded (cap the wait at 1.2s so a slow
+     network never holds the page hostage). On a cold cache the
+     animated WebP can take longer than the whole 1.25s intro. */
+  await Promise.race([
+    bgReady,
+    new Promise(function (r) { setTimeout(r, 1200); })
+  ]);
+  if (seq !== introSeq || reducedMotion.matches) return;
+  if (introDoneTimer) { clearTimeout(introDoneTimer); introDoneTimer = null; }
+  roomIntro.hidden = false;
+  roomIntro.classList.remove('done', 'playing');
+  void roomIntro.offsetWidth; /* restart the CSS animation */
+  document.body.classList.add('intro-playing');
+  roomIntro.classList.add('playing');
+  if (introTimer) clearTimeout(introTimer);
+  introTimer = setTimeout(finishIntro, 1250);
+}
+roomIntro.addEventListener('pointerdown', function (e) {
+  e.preventDefault();
+  finishIntro();
+});
+[reducedMotion, phoneScreen].forEach(function (mq) {
+  if (mq.addEventListener) {
+    mq.addEventListener('change', function () {
+      if (reducedMotion.matches) finishIntro();
+      bgKey = null;
+      setBackground();
+    });
+  }
+});
+setBackground();
+playIntro();
 
 /* Shelf data. type:'play' ROMs are hosted here under a license/terms that
    allow redistribution; type:'link' games are free from their maker but not
