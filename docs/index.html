@@ -64,8 +64,10 @@ h1 .nes{color:var(--gold)}
 .led.on{background:var(--red);box-shadow:0 0 10px var(--red)}
 .tv-btns{display:flex;gap:6px;flex-wrap:wrap}
 .tv-btns button{font:inherit;font-size:11px;letter-spacing:1px;color:var(--ink);cursor:pointer;
- background:#26262f;border:2px solid #454552;padding:5px 9px}
-.tv-btns button:hover:not(:disabled),.tv-btns button:focus-visible{border-color:var(--gold);outline:none}
+ background:#2e2e3a;border:2px solid #9a9ab2;padding:5px 9px;
+ box-shadow:0 0 0 1.5px rgba(0,0,0,.6),0 0 9px rgba(255,255,255,.28)}
+.tv-btns button:hover:not(:disabled),.tv-btns button:focus-visible{border-color:var(--gold);outline:none;
+ box-shadow:0 0 0 1.5px rgba(0,0,0,.6),0 0 13px rgba(255,211,42,.65)}
 .tv-btns button:disabled{opacity:.4;cursor:default}
 .status{min-height:20px;margin-top:10px;text-align:center;color:var(--dim);font-size:13px;letter-spacing:.5px;text-shadow:0 1px 6px rgba(0,0,0,.9)}
 .status.error{color:#ff8f9d}
@@ -99,9 +101,18 @@ h1 .nes{color:var(--gold)}
 .touch{display:none;margin-top:18px;justify-content:space-between;align-items:center;gap:12px;
  max-width:640px;margin-left:auto;margin-right:auto;user-select:none;-webkit-user-select:none;touch-action:none}
 @media(pointer:coarse){.touch{display:flex}}
-.ab button,.sys button{font:inherit;color:#fff;background:rgba(20,20,32,.85);
- border:3px solid rgba(255,255,255,.4);cursor:pointer}
-.ab button:active,.sys button:active,.touch .ab button.pressed,.touch .sys button.pressed{background:var(--red)}
+/* Highlighter pop (2026-12-12, after the brighter background): bright
+   outlines + a static outer glow with a dark separation ring, so the
+   controls stand off the vivid era art. Border widths, sizes and
+   hit areas unchanged; pressed state swaps to a gold glow. Glow is
+   static — no pulsing, reduced-motion safe. */
+.ab button,.sys button{font:inherit;color:#fff;background:rgba(20,20,32,.88);
+ border:3px solid rgba(255,255,255,.9);cursor:pointer;
+ box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 14px rgba(255,255,255,.4),
+  inset 0 0 10px rgba(255,255,255,.14)}
+.ab button:active,.sys button:active,.touch .ab button.pressed,.touch .sys button.pressed{background:var(--red);
+ box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 22px rgba(255,211,42,.9),
+  inset 0 0 12px rgba(255,255,255,.3)}
 /* D-pad: the original 3x3 button grid, except the four cardinal
    buttons stretch inward as pentagons meeting at the center point —
    full-size buttons, no dead center square, thumb slides between
@@ -109,12 +120,14 @@ h1 .nes{color:var(--gold)}
    buttons, live only in 8-way mode. app.js hit-tests the same
    polygons the clip-paths draw. The inline SVG draws the outlines. */
 .dpad{position:relative;width:156px;height:156px;flex:none;border-radius:18px;
- background:rgba(20,20,32,.85);border:3px solid rgba(255,255,255,.4);
+ background:rgba(20,20,32,.88);border:3px solid rgba(255,255,255,.9);
+ box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 16px rgba(255,255,255,.4),
+  inset 0 0 14px rgba(255,255,255,.1);
  touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
 .dpad button{position:absolute;inset:0;width:100%;height:100%;border:none;color:#fff;
- background:rgba(255,255,255,.06);pointer-events:none}
+ background:rgba(255,255,255,.09);pointer-events:none}
 .dpad button span{position:absolute;transform:translate(-50%,-50%);font-size:17px;
- text-shadow:0 1px 4px rgba(0,0,0,.9)}
+ text-shadow:0 0 6px rgba(255,255,255,.75),0 1px 4px rgba(0,0,0,.9)}
 .dpad .up{clip-path:polygon(33.333% 0,66.667% 0,66.667% 33.333%,50% 50%,33.333% 33.333%)}
 .dpad .down{clip-path:polygon(33.333% 100%,66.667% 100%,66.667% 66.667%,50% 50%,33.333% 66.667%)}
 .dpad .left{clip-path:polygon(0 33.333%,33.333% 33.333%,50% 50%,33.333% 66.667%,0 66.667%)}
@@ -126,8 +139,8 @@ h1 .nes{color:var(--gold)}
 /* Diagonal corner buttons: only in 8-way mode, so 4-way play keeps
    the original inactive corners. One corner touch sends both
    directions (diagonal aim in run-and-gun games). */
-.dpad .diag{visibility:hidden;background:rgba(255,255,255,.02);color:var(--gold)}
-.dpad .diag span{font-size:15px}
+.dpad .diag{visibility:hidden;background:rgba(255,211,42,.07);color:var(--gold)}
+.dpad .diag span{font-size:15px;text-shadow:0 0 7px rgba(255,211,42,.9),0 1px 4px rgba(0,0,0,.9)}
 .dpad.dpad8 .diag{visibility:visible}
 .dpad .ul{clip-path:polygon(0 0,33.333% 0,33.333% 33.333%,0 33.333%)}
 .dpad .ur{clip-path:polygon(66.667% 0,100% 0,100% 33.333%,66.667% 33.333%)}
@@ -137,13 +150,18 @@ h1 .nes{color:var(--gold)}
 .dpad .ur span{left:83.3%;top:16.7%}
 .dpad .dr span{left:83.3%;top:83.3%}
 .dpad .dl span{left:16.7%;top:83.3%}
-.dpad button.pressed,.dpad button.zone-active{background:var(--red)}
+.dpad button.pressed,.dpad button.zone-active{
+ background:radial-gradient(circle at 50% 50%,#ff4d5e,var(--red) 75%)}
+.dpad button.pressed span,.dpad button.zone-active span{
+ text-shadow:0 0 9px rgba(255,211,42,.95),0 1px 4px rgba(0,0,0,.9)}
 /* Button outlines (pentagons + corner squares + center point) */
 .dpad .pad-lines{position:absolute;inset:0;width:100%;height:100%;
- pointer-events:none;z-index:2}
-.dpad .pad-lines path{fill:none;stroke:rgba(255,255,255,.38);stroke-width:2}
-.dpad .pad-lines circle{fill:rgba(255,255,255,.55)}
-.sys .dpad-toggle[aria-pressed="true"]{background:var(--red);border-color:var(--gold)}
+ pointer-events:none;z-index:2;filter:drop-shadow(0 0 3px rgba(255,255,255,.65))}
+.dpad .pad-lines path{fill:none;stroke:rgba(255,255,255,.85);stroke-width:2.5}
+.dpad .pad-lines circle{fill:var(--gold)}
+.sys .dpad-toggle[aria-pressed="true"]{background:var(--red);border-color:var(--gold);
+ box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 18px rgba(255,211,42,.8),
+  inset 0 0 10px rgba(255,255,255,.2)}
 /* A/B as a diagonal cluster (B lower-left, A upper-right, SNES-style):
    centers ~1.15 diameters apart along the diagonal, so one thumb rolls
    between them and both can be held together. --ab-off is the x/y offset
@@ -153,17 +171,23 @@ h1 .nes{color:var(--gold)}
 .ab{--ab-d:80px;--ab-off:65px;position:relative;flex:none;
  width:calc(var(--ab-d) + var(--ab-off));height:calc(var(--ab-d) + var(--ab-off))}
 .ab button{position:absolute;width:var(--ab-d);height:var(--ab-d);border-radius:50%;
- background:rgba(140,0,18,.9);font-size:calc(var(--ab-d)*.3);font-weight:700}
+ background:radial-gradient(circle at 35% 30%,#c4001a,rgba(140,0,18,.94) 72%);
+ border-color:rgba(255,225,228,.95);font-size:calc(var(--ab-d)*.3);font-weight:700;
+ text-shadow:0 0 7px rgba(255,255,255,.65),0 1px 4px rgba(0,0,0,.85);
+ box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 18px rgba(230,0,18,.7),
+  inset 0 0 14px rgba(255,255,255,.22)}
 .ab .b{left:0;bottom:0}
 .ab .a{right:0;top:0}
 /* Bridge hint in the gap between the faces: touch there presses A+B
    together (one-thumb hold-B + tap-A). Dim until the bridge is live. */
 .ab .ab-bridge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
  z-index:2;pointer-events:none;padding:2px 7px;border-radius:10px;
- border:1.5px solid rgba(255,255,255,.35);background:rgba(8,10,34,.55);
- color:rgba(255,255,255,.65);font-size:10px;font-weight:700;letter-spacing:1px}
+ border:1.5px solid rgba(255,255,255,.75);background:rgba(8,10,34,.72);
+ color:rgba(255,255,255,.9);font-size:10px;font-weight:700;letter-spacing:1px;
+ box-shadow:0 0 0 1.5px rgba(0,0,0,.55),0 0 10px rgba(255,255,255,.35)}
 .ab .ab-bridge.active{border-color:var(--gold);color:var(--gold);
- background:rgba(140,0,18,.9);box-shadow:0 0 10px rgba(255,200,60,.55)}
+ background:rgba(140,0,18,.95);
+ box-shadow:0 0 0 1.5px rgba(0,0,0,.55),0 0 16px rgba(255,200,60,.85)}
 @media(pointer:coarse) and (orientation:landscape){
  .ab{--ab-d:86px;--ab-off:70px}
 }
