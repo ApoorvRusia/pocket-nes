@@ -56,6 +56,7 @@ in [CREDITS.md](CREDITS.md) and on the page itself.
 | 📼 **Bring your own cartridge** | Drop bar sits right above the shelf — drag & drop any `.nes` file, or tap to browse |
 | ⌨️ **Keyboard** | Arrows = D-pad, `Z` = B, `X` = A, `Enter` = Start, `Shift` = Select, `P` = pause; player 2 on `WASD` + `F`/`G` — the keys are shown in chips right under the console on desktop, no scrolling to the footer to find them |
 | 📱 **Touch** | Full-size D-pad buttons whose four cardinals stretch inward to meet at the center point — slide your thumb between directions without lifting, no dead center square — Start/Select, and big diagonal A/B buttons (B lower-left, A upper-right — slide your thumb between them without lifting, or roll into the wide A+B bridge between them to press both with one thumb; in portrait Select/Start and the D-pad toggle sit in one row hugging the screen at a fixed 10px gap on any phone height, with a clear gap above the play controls, so the D-pad and A/B get the whole width and grow bigger still) on phones and tablets — D-pad toggles 4-way / 8-way (corner buttons become diagonals for run-and-gun aim), choice remembered on the device; bright highlighter outlines and a static glow make every button pop against the era art, pressed buttons flare gold |
+| 🎬 **Room-entry intro** | Page entry gives the era art a full-bleed moment — POCKET NES pops in arcade letters, INSERT COIN blinks, then the TV scales in and the controls and shelf settle (~1.25s total; tap anywhere to skip, never under reduced motion). The header stays compact so the TV arrives sooner, and the art paints static-frame-first so a cold cache never shows a blank page or a broken image |
 | 🖼️ **Era artwork** | Original animated 8-bit hero artwork, bright and vivid behind the page and in full screen, showing through the translucent shelf panel and cards — landscape on wider screens, dedicated portrait composition on phones |
 | ⛶ **Big screen** | Full-screen and theater modes — on phones the TV goes edge-to-edge and sits higher in portrait with Select/Start and the D-pad toggle in a row hugging the screen at a fixed 10px gap on any phone height, a clear gap, then oversized play controls below, and fills the height in landscape with the D-pad / A-B split left and right, Select/Start up top clear of the D-pad, era artwork behind it, 4:3 kept, every control on-screen |
 | 🔊 **Sound** | Original chiptune audio, mutable from the TV bar |
@@ -80,7 +81,8 @@ anywhere. Close the tab and everything is gone.
   crowd of homage heroes on wider screens, and a dedicated portrait 8-bit
   lineup on phones (both animated, with static frames under
   `prefers-reduced-motion`). No franchise characters, no borrowed art.
-- System fonts only, `prefers-reduced-motion` respected.
+- System fonts only, `prefers-reduced-motion` respected (static art
+  frame, no entry intro).
 - Pocket NES is a fan-made player and is not affiliated with Nintendo.
 
 ## Run it locally
