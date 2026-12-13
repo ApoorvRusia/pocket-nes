@@ -18,6 +18,13 @@ without installing an emulator or hunting down files. So I built one: pick a
 cartridge off the shelf and it plays on the CRT, right in the tab. You can
 also drop in your own `.nes` file; it never leaves your browser.
 
+<details>
+<summary><b>📸 See it in action — normal page, portrait full screen, landscape full screen</b></summary>
+
+![Pocket NES views: normal page shelf, portrait fullscreen, landscape fullscreen](docs/assets/readme-views-sheet.jpg)
+
+</details>
+
 ## What's on the shelf
 
 | Game | Maker | How it plays here |
