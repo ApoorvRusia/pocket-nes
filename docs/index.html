@@ -22,16 +22,18 @@ body{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(
    2026-12-12 — the art was too dull) so the characters pop around the
    content; panels, buttons and text carry their own backing/shadows. */
 @media(max-width:640px){
- main{padding:14px 12px 48px}
- header{padding:8px 0 2px;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
+ main{padding:8px 12px 48px}
+ header{padding:2px 0 0;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
  .bg{object-position:center center;image-rendering:pixelated}
  .veil{background:linear-gradient(180deg,rgba(4,6,28,.34) 0%,rgba(4,6,28,.14) 30%,rgba(4,6,28,.10) 58%,rgba(4,6,28,.38) 100%)}
  .credits{background:rgba(8,10,34,.84)}
  .status,.controls,footer{text-shadow:0 1px 6px rgba(0,0,0,.9)}
  /* Transparent window so the portrait lineup itself is seen in the
-    first viewport, not just peeking around panels. Shorter since the
-    entry intro became the art moment — the TV arrives sooner. */
- .art-window{display:block;height:clamp(56px,10vh,90px)}
+    first viewport, not just peeking around panels. Kept short
+    (2026-12-13: header-to-content gap was too large) — the entry
+    intro is the art moment, so the TV/shelf sit close under the
+    title and the art still shows around everything. */
+ .art-window{display:block;height:clamp(20px,4vh,36px)}
  /* Touch pad must shrink on phones or it overflows 390px screens */
  .touch{gap:6px}
  .touch .dpad{width:132px;height:132px}
@@ -39,16 +41,17 @@ body{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(
     cluster (below) is barely wider than the old pair. */
  .touch .ab{--ab-d:70px;--ab-off:57px}
 }
-main{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:22px 20px 56px}
+main{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:12px 20px 56px}
 /* Compact header: the entry intro is the art moment now, so the
-   page header stays small and the TV arrives sooner. */
-header{text-align:center;padding:8px 0 2px;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
+   page header stays small, tight to the content below it, and the
+   TV arrives sooner (gap trimmed again 2026-12-13). */
+header{text-align:center;padding:2px 0 0;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
 .kicker{letter-spacing:6px;font-size:12px;color:var(--gold)}
 h1{font-size:clamp(34px,7vw,52px);letter-spacing:4px;line-height:1.02;margin:6px 0 2px;
  text-shadow:4px 4px 0 var(--red),8px 8px 0 rgba(0,0,0,.55)}
 h1 .nes{color:var(--gold)}
 .tag{display:none}
-.stage{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;margin-top:16px;align-items:start}
+.stage{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;margin-top:8px;align-items:start}
 @media(max-width:820px){.stage{grid-template-columns:1fr}}
 .tv{background:#16161e;border:4px solid #3a3a48;border-radius:22px;padding:16px;
  box-shadow:0 24px 60px rgba(0,0,0,.65),inset 0 0 0 3px #000}
@@ -278,7 +281,7 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
    landscape on wider screens, static frame under reduced motion — so
    fullscreen costs no extra download. The default below only covers a
    no-JS page. */
-:root{--fs-bg:url("assets/homage-heroes-anim.webp?v=12")}
+:root{--fs-bg:url("assets/homage-heroes-anim.webp?v=13")}
 /* true fullscreen + maximized fallback: screen as big as fits, 4:3 kept,
    touch pad stays reachable underneath. The fullscreen element carries
    the era art itself (the fixed page background sits outside it and is
@@ -552,6 +555,6 @@ body.intro-playing .panel{animation:introSettle .5s .82s ease both}
   </footer>
 </main>
 <script src="vendor/jsnes.min.js"></script>
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
