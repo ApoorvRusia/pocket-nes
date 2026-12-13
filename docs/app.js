@@ -18,7 +18,7 @@ var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 var phoneScreen = window.matchMedia('(max-width: 640px)');
 /* Versioned asset URL: a stale/partial cached copy of the animated
    art on a phone must not stick — bump with the app.js cache-bust. */
-var BG_V = '?v=13';
+var BG_V = '?v=14';
 function bgUrl(key) { return 'assets/' + key + '.webp' + BG_V; }
 var bgKey = null, bgToken = 0;
 var bgReady = Promise.resolve(false); /* resolves on first art paint */
