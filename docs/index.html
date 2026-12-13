@@ -192,24 +192,32 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
  #playCol:fullscreen .touch,.maximized .touch{padding:0 14px}
 }
 @media(pointer:coarse) and (orientation:landscape){
+ /* SELECT/START sit at the top, clear of the D-pad's down button
+    (accidental taps); the D-PAD toggle stays at the bottom. */
  #playCol:fullscreen,#playCol:-webkit-full-screen,.maximized{
-  display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:1fr auto;
-  grid-template-areas:"dpad tv ab" "sys tv ab";align-items:center;
-  padding:4px;overflow:hidden}
+  display:grid;grid-template-columns:1fr auto 1fr;
+  grid-template-rows:auto auto 1fr auto;row-gap:6px;
+  grid-template-areas:"sel tv ab" "start tv ab" "dpad tv ab" "toggle tv ab";
+  align-items:center;padding:4px;overflow:hidden}
  #playCol:fullscreen .tv,#playCol:-webkit-full-screen .tv,.maximized .tv{
   grid-area:tv;min-width:0;
   width:min(calc((100dvh - 64px)*4/3 + 16px),calc(100vw - 330px))}
  #playCol:fullscreen .touch,#playCol:-webkit-full-screen .touch,.maximized .touch{display:contents}
+ #playCol:fullscreen .sys,#playCol:-webkit-full-screen .sys,.maximized .sys{display:contents}
  #playCol:fullscreen .dpad,#playCol:-webkit-full-screen .dpad,.maximized .dpad{
-  grid-area:dpad;justify-self:center;align-self:end}
- #playCol:fullscreen .sys,#playCol:-webkit-full-screen .sys,.maximized .sys{
-  grid-area:sys;justify-self:center;align-self:start;margin-top:8px;gap:6px}
+  grid-area:dpad;justify-self:center;align-self:center}
  #playCol:fullscreen .sys button,#playCol:-webkit-full-screen .sys button,.maximized .sys button{
-  padding:6px 10px;font-size:10px}
+  padding:6px 10px;font-size:10px;width:124px;justify-self:center}
+ #playCol:fullscreen .sys [data-btn="SELECT"],#playCol:-webkit-full-screen .sys [data-btn="SELECT"],
+ .maximized .sys [data-btn="SELECT"]{grid-area:sel;align-self:start;margin-top:4px}
+ #playCol:fullscreen .sys [data-btn="START"],#playCol:-webkit-full-screen .sys [data-btn="START"],
+ .maximized .sys [data-btn="START"]{grid-area:start;align-self:start}
+ #playCol:fullscreen .sys .dpad-toggle,#playCol:-webkit-full-screen .sys .dpad-toggle,
+ .maximized .sys .dpad-toggle{grid-area:toggle;align-self:end;margin-bottom:4px}
  #playCol:fullscreen .ab,#playCol:-webkit-full-screen .ab,.maximized .ab{
   grid-area:ab;justify-self:center}
- #playCol:fullscreen .dpad,#playCol:fullscreen .sys,#playCol:fullscreen .ab,
- .maximized .dpad,.maximized .sys,.maximized .ab{
+ #playCol:fullscreen .dpad,#playCol:fullscreen .sys button,#playCol:fullscreen .ab,
+ .maximized .dpad,.maximized .sys button,.maximized .ab{
   touch-action:none;user-select:none;-webkit-user-select:none}
 }
 </style>
