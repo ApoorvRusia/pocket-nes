@@ -337,12 +337,14 @@ document.addEventListener('keyup', function (e) {
   e.preventDefault();
   press(btn2, false, 2);
 });
-/* Touch pad. The D-pad is a quadrant pad: four wedges meeting at the
-   center (eight in 8-way mode), so the thumb slides between directions
-   without lifting. 4-way is the default; the D-PAD toggle switches to
-   8-way, where diagonal wedges send both directions from one touch
-   (diagonal aim in run-and-gun games). The choice is the only thing
-   this page stores, and only once the visitor toggles it. */
+/* Touch pad. The D-pad keeps the original 3x3 button grid, except the
+   four cardinal buttons stretch inward as pentagons meeting at the
+   center point — full-size buttons, no dead center square — so the
+   thumb slides between directions without lifting. 4-way is the
+   default; the D-PAD toggle switches to 8-way, where the corner
+   buttons send both directions from one touch (diagonal aim in
+   run-and-gun games). The choice is the only thing this page stores,
+   and only once the visitor toggles it. */
 var dpadEl = document.getElementById('dpad');
 var dpadToggle = document.getElementById('dpadToggle');
 var dpad8 = false;
@@ -357,7 +359,7 @@ dpadToggle.addEventListener('click', function () {
   dpad8 = !dpad8;
   try { localStorage.setItem('pocket-nes-dpad', dpad8 ? '8' : '4'); } catch (e) {}
   applyDpadMode();
-  /* A thumb already on the pad re-reads its wedge in the new mode. */
+  /* A thumb already on the pad re-reads its zone in the new mode. */
   dpadPointers.forEach(function (p, id) { dpadUpdate(id, p.x, p.y); });
   dpadToggle.blur();
 });
@@ -376,40 +378,60 @@ function touchSet(btn, down) {
     if (el) el.classList.toggle('pressed', n > 0);
   });
 }
-/* Quadrant wedge for a point on the pad: angle from center picks the
-   wedge; inside the small center dead zone no direction fires, so a
-   resting thumb stays neutral. Returns e.g. 'UP' or 'UP+RIGHT', or
-   null in the dead zone / off the pad. */
-function dpadWedgeAt(x, y) {
-  var r = dpadEl.getBoundingClientRect();
-  var dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
-  var dead = Math.min(r.width, r.height) * 0.13;
-  if (dx * dx + dy * dy < dead * dead) return null;
-  if (x < r.left || x > r.right || y < r.top || y > r.bottom) return null;
-  var deg = Math.atan2(-dy, dx) * 180 / Math.PI; /* 0=right, 90=up */
-  if (deg < 0) deg += 360;
-  if (!dpad8) {
-    if (deg < 45 || deg >= 315) return 'RIGHT';
-    if (deg < 135) return 'UP';
-    if (deg < 225) return 'LEFT';
-    return 'DOWN';
+/* Button zone for a point on the pad, hit-tested against the same
+   polygons the CSS clip-paths draw (normalized 0..1 coordinates):
+   corner squares are the diagonals (8-way only; inactive in 4-way,
+   as in the original grid), each cardinal is its outer cell plus a
+   triangular point reaching the exact center, so the four cardinals
+   tile the middle cell with no dead zone. Returns e.g. 'UP' or
+   'UP+RIGHT', or null off the pad / on an inactive corner. */
+var DPAD_ZONES = [
+  ['UP+LEFT',    [[0,0],[1/3,0],[1/3,1/3],[0,1/3]]],
+  ['UP+RIGHT',   [[2/3,0],[1,0],[1,1/3],[2/3,1/3]]],
+  ['DOWN+LEFT',  [[0,2/3],[1/3,2/3],[1/3,1],[0,1]]],
+  ['DOWN+RIGHT', [[2/3,2/3],[1,2/3],[1,1],[2/3,1]]],
+  ['UP',    [[1/3,0],[2/3,0],[2/3,1/3],[1/2,1/2],[1/3,1/3]]],
+  ['DOWN',  [[1/3,1],[2/3,1],[2/3,2/3],[1/2,1/2],[1/3,2/3]]],
+  ['LEFT',  [[0,1/3],[1/3,1/3],[1/2,1/2],[1/3,2/3],[0,2/3]]],
+  ['RIGHT', [[1,1/3],[2/3,1/3],[1/2,1/2],[2/3,2/3],[1,2/3]]]
+];
+function pointInPolygon(u, v, poly) {
+  var inside = false;
+  for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    var xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+    if ((yi > v) !== (yj > v) &&
+        u < (xj - xi) * (v - yi) / (yj - yi) + xi) inside = !inside;
   }
-  var wedges = ['RIGHT', 'UP+RIGHT', 'UP', 'UP+LEFT',
-                'LEFT', 'DOWN+LEFT', 'DOWN', 'DOWN+RIGHT'];
-  return wedges[Math.floor(((deg + 22.5) % 360) / 45)];
+  return inside;
+}
+function dpadZoneAt(x, y) {
+  var r = dpadEl.getBoundingClientRect();
+  var u = (x - r.left) / r.width, v = (y - r.top) / r.height;
+  if (u < 0 || u > 1 || v < 0 || v > 1) return null;
+  for (var i = 0; i < DPAD_ZONES.length; i++) {
+    var zone = DPAD_ZONES[i];
+    if (zone[0].indexOf('+') > 0 && !dpad8) continue; /* inactive corner */
+    if (pointInPolygon(u, v, zone[1])) return zone[0];
+  }
+  /* Exactly on a shared boundary (incl. the center point): resolve to
+     the nearest cardinal by dominant axis from the center. */
+  if (u < 1/3 || u > 2/3 || v < 1/3 || v > 2/3) return null;
+  var dx = u - 1/2, dy = v - 1/2;
+  if (Math.abs(dx) >= Math.abs(dy)) return dx > 0 ? 'RIGHT' : dx < 0 ? 'LEFT' : 'UP';
+  return dy > 0 ? 'DOWN' : 'UP';
 }
 function dpadHighlight() {
   var active = {};
   dpadPointers.forEach(function (p) { if (p.btn) active[p.btn] = true; });
   dpadEl.querySelectorAll('button').forEach(function (el) {
-    el.classList.toggle('wedge-active', !!active[el.getAttribute('data-btn')]);
+    el.classList.toggle('zone-active', !!active[el.getAttribute('data-btn')]);
   });
 }
 function dpadUpdate(id, x, y) {
   var p = dpadPointers.get(id);
   if (!p) return;
   p.x = x; p.y = y;
-  var btn = dpadWedgeAt(x, y);
+  var btn = dpadZoneAt(x, y);
   if (btn !== p.btn) {
     /* Diff the parts so sliding diagonal -> cardinal (or back) never
        drops the shared direction for a frame. */
