@@ -201,7 +201,16 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
 @media(pointer:coarse) and (orientation:portrait){
  #playCol:fullscreen,#playCol:-webkit-full-screen,.maximized{padding:8px 0;overflow:hidden}
  #playCol:fullscreen .tv,#playCol:-webkit-full-screen .tv,.maximized .tv{
-  width:min(100%,calc((100dvh - 215px)*4/3 + 16px));min-width:0}
+  width:min(100%,calc((100dvh - 215px)*4/3 + 16px));min-width:0;
+  /* Screen pushed up toward the top, controls stay exactly where they
+     were: the negative top margin and equal positive bottom margin
+     cancel in the centered column, so only the TV moves and the gap
+     between TV and controls grows by the shift. Shift = current
+     centered top offset minus a 12px top margin, clamped at 0 on
+     short screens. TV height ≈ (width-16)*3/4 + 64 (chrome row);
+     column extras are the 10px touch margin + 134px pad height. */
+  --tv-up:max(0px,calc((100dvh - ((min(100vw,calc((100dvh - 215px)*4/3 + 16px)) - 16px)*.75 + 64px) - 144px)/2 - 12px));
+  margin-top:calc(-1*var(--tv-up));margin-bottom:var(--tv-up)}
  #playCol:fullscreen .touch,.maximized .touch{padding:0 14px}
 }
 @media(pointer:coarse) and (orientation:landscape){
