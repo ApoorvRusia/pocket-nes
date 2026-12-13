@@ -295,19 +295,23 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
      centered column, so only the TV moves. */
   margin-top:calc(-1*var(--tv-up));margin-bottom:var(--tv-up)}
  #playCol:fullscreen .touch,.maximized .touch{padding:0 14px}
- /* SELECT/START/D-PAD row hugs the screen (Apoorv's spacing tweak):
-    pulled up out of the gap so it sits ~12px under the TV chrome,
-    leaving a clear gap between that row and the play controls
-    below, whose positions don't move (equal bottom margin cancels
-    in the touch block). The pull is capped by --tv-up, the slack
-    the halfway screen created, so on short screens where the row
-    already sits ~10px under the TV it doesn't move at all and
-    never overlaps the chrome. Fullscreen only: in the normal page
+ /* SELECT/START/D-PAD row hugs the screen at a FIXED 10px gap
+    (Apoorv: the row is rarely touched mid-game, so it parks right
+    under the TV with a clear moat below it — no accidental
+    SELECT/START taps from thumbs working the play controls).
+    The touch block sits --tv-up + 10px below the TV's visual
+    bottom (TV bottom margin + touch margin), so pulling the row
+    up by the full --tv-up lands it exactly 10px under the chrome
+    at ANY viewport height: on tall phones the extra space goes
+    into the moat below the row, on short screens (--tv-up = 0)
+    the moat shrinks first and the hug stays. The equal bottom
+    margin cancels in the touch block, so the play controls below
+    don't move or shrink. Fullscreen only: in the normal page
     the status line sits in that space. */
  #playCol:fullscreen .touch .sys,#playCol:-webkit-full-screen .touch .sys,
  .maximized .touch .sys{
-  margin-top:calc(-1*min(64px,var(--tv-up)));
-  margin-bottom:min(64px,var(--tv-up))}
+  margin-top:calc(-1*var(--tv-up));
+  margin-bottom:var(--tv-up)}
 }
 @media(pointer:coarse) and (orientation:landscape){
  /* SELECT/START sit at the top, clear of the D-pad's down button
