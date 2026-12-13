@@ -250,7 +250,6 @@ GAMES.forEach(function (g) {
   card.className = 'card';
   card.style.setProperty('--c', g.color);
   card.innerHTML =
-    '<span class="cart-top"></span>' +
     '<img class="card-img" alt="" loading="lazy" width="256" height="192">' +
     '<span class="card-title"></span>' +
     '<span class="card-meta"></span>' +
