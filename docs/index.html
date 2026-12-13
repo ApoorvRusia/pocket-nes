@@ -29,8 +29,9 @@ body{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(
  /* Touch pad must shrink on phones or it overflows 390px screens */
  .touch{gap:6px}
  .touch .dpad{grid-template-columns:44px 44px 44px;grid-template-rows:44px 44px 44px}
- .touch .ab{gap:10px}
- .touch .ab button{width:56px;height:56px}
+ /* Bigger A/B even in the crowded portrait row: the tighter diagonal
+    cluster (below) is barely wider than the old pair. */
+ .touch .ab{--ab-d:70px;--ab-off:57px}
 }
 main{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:22px 20px 56px}
 header{text-align:center;padding:18px 0 8px}
@@ -111,9 +112,21 @@ h1 .nes{color:var(--gold)}
 .dpad .ul{grid-column:1;grid-row:1}.dpad .ur{grid-column:3;grid-row:1}
 .dpad .dl{grid-column:1;grid-row:3}.dpad .dr{grid-column:3;grid-row:3}
 .sys .dpad-toggle[aria-pressed="true"]{background:var(--red);border-color:var(--gold)}
-.ab{display:flex;gap:14px;align-items:flex-end}
-.ab button{width:68px;height:68px;border-radius:50%;background:rgba(140,0,18,.9);font-size:20px;font-weight:700}
-.ab .b{margin-bottom:26px}
+/* A/B as a diagonal cluster (B lower-left, A upper-right, SNES-style):
+   centers ~1.15 diameters apart along the diagonal, so one thumb rolls
+   between them and both can be held together. --ab-off is the x/y offset
+   between centers (1.15/√2 ≈ 0.81 diameters); the cluster box is
+   diameter+offset square. Portrait phones get 70px buttons (above),
+   landscape touch gets 86px — the right side has room to spare there. */
+.ab{--ab-d:80px;--ab-off:65px;position:relative;flex:none;
+ width:calc(var(--ab-d) + var(--ab-off));height:calc(var(--ab-d) + var(--ab-off))}
+.ab button{position:absolute;width:var(--ab-d);height:var(--ab-d);border-radius:50%;
+ background:rgba(140,0,18,.9);font-size:calc(var(--ab-d)*.3);font-weight:700}
+.ab .b{left:0;bottom:0}
+.ab .a{right:0;top:0}
+@media(pointer:coarse) and (orientation:landscape){
+ .ab{--ab-d:86px;--ab-off:70px}
+}
 .sys{display:flex;flex-direction:column;gap:10px}
 .sys button{padding:8px 12px;font-size:11px;letter-spacing:2px;border-radius:20px}
 .credits{margin-top:40px;background:rgba(8,10,34,.85);border:3px solid rgba(255,255,255,.25)}
