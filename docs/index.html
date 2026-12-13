@@ -99,18 +99,28 @@ h1 .nes{color:var(--gold)}
  box-shadow:0 8px 20px rgba(0,0,0,.45);text-shadow:0 1px 6px rgba(0,0,0,.9)}
 .shelf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:460px){.shelf{grid-template-columns:1fr}}
-.card{position:relative;text-align:left;cursor:pointer;color:var(--ink);font:inherit;text-decoration:none;
- background:rgba(8,10,34,.45);border:3px solid #191922;padding:12px;
+/* Preview art is full-bleed (2026-12-13): no card padding or inner
+   frame around the image — it runs edge to edge across the top,
+   left and right of the card, with the card's rounded corners
+   clipping it (overflow:hidden). Title/meta keep their own padding
+   below the art; the badge overlays the art's corner. The card edge
+   ring is an inset overlay (::after) so hover/focus/active states
+   never reintroduce a layout gap around the image. */
+.card{position:relative;display:flex;flex-direction:column;text-align:left;cursor:pointer;color:var(--ink);font:inherit;text-decoration:none;
+ background:rgba(8,10,34,.45);border:none;padding:0;border-radius:16px;overflow:hidden;
  -webkit-backdrop-filter:blur(6px) saturate(1.15);backdrop-filter:blur(6px) saturate(1.15);
- box-shadow:0 12px 26px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,255,255,.14);
+ box-shadow:0 12px 26px rgba(0,0,0,.5);
  text-shadow:0 1px 6px rgba(0,0,0,.9);transition:transform .08s}
-.card:hover,.card:focus-visible{border-color:var(--c);outline:none;transform:translateY(-2px)}
-.card.active{border-color:var(--gold)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ box-shadow:inset 0 0 0 2px rgba(255,255,255,.14)}
+.card:hover,.card:focus-visible{outline:none;transform:translateY(-2px)}
+.card:hover::after,.card:focus-visible::after{box-shadow:inset 0 0 0 3px var(--c)}
+.card.active::after{box-shadow:inset 0 0 0 3px var(--gold)}
 .card-img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;image-rendering:pixelated;
- border:2px solid rgba(0,0,0,.55);background:#04061c;margin-bottom:10px}
-.card-title{display:block;font-size:16px;letter-spacing:1px;margin-bottom:5px}
-.card-meta{display:block;font-size:11.5px;color:var(--dim);line-height:1.5}
-.badge{position:absolute;top:16px;right:16px;box-shadow:0 2px 6px rgba(0,0,0,.6);background:var(--gold);color:#111;font-size:10px;
+ border:none;background:#04061c}
+.card-title{display:block;font-size:16px;letter-spacing:1px;padding:12px 12px 0;margin-bottom:5px}
+.card-meta{display:block;font-size:11.5px;color:var(--dim);line-height:1.5;padding:0 12px 12px}
+.badge{position:absolute;top:10px;right:10px;z-index:1;box-shadow:0 2px 6px rgba(0,0,0,.6);background:var(--gold);color:#111;font-size:10px;
  padding:2px 6px;letter-spacing:1px;font-weight:700}
 .badge.link{background:#70a1ff;color:#08102e}
 .drop{margin-bottom:16px;border:3px dashed rgba(255,255,255,.45);border-radius:16px;padding:12px;text-align:center;
@@ -281,7 +291,7 @@ body.theater .status{max-width:980px;margin-left:auto;margin-right:auto}
    landscape on wider screens, static frame under reduced motion — so
    fullscreen costs no extra download. The default below only covers a
    no-JS page. */
-:root{--fs-bg:url("assets/homage-heroes-anim.webp?v=13")}
+:root{--fs-bg:url("assets/homage-heroes-anim.webp?v=14")}
 /* true fullscreen + maximized fallback: screen as big as fits, 4:3 kept,
    touch pad stays reachable underneath. The fullscreen element carries
    the era art itself (the fixed page background sits outside it and is
@@ -555,6 +565,6 @@ body.intro-playing .panel{animation:introSettle .5s .82s ease both}
   </footer>
 </main>
 <script src="vendor/jsnes.min.js"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>
