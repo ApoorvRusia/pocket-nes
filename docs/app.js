@@ -449,8 +449,65 @@ function dpadRelease(e) {
 dpadEl.addEventListener('pointerup', dpadRelease);
 dpadEl.addEventListener('pointercancel', dpadRelease);
 dpadEl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+/* A/B cluster: same slide tracking as the pad. A held thumb sliding
+   from A onto B presses B and releases A (unless another touch holds
+   it — touchSet refcounts); sliding off both releases, sliding back
+   re-presses. Hit radius is a touch wider than the button face so the
+   diagonal handoff is direct, with the nearer center winning. */
+var abEl = document.querySelector('.touch .ab');
+var abPointers = new Map(); /* pointerId -> btn or null */
+function abBtnAt(x, y) {
+  var best = null, bestDist = Infinity;
+  abEl.querySelectorAll('[data-btn]').forEach(function (el) {
+    var r = el.getBoundingClientRect();
+    var dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist <= r.width * 0.58 && dist < bestDist) {
+      best = el.getAttribute('data-btn'); bestDist = dist;
+    }
+  });
+  return best;
+}
+function abHighlight() {
+  abEl.querySelectorAll('[data-btn]').forEach(function (el) {
+    el.classList.toggle('pressed', (touchHeld[el.getAttribute('data-btn')] || 0) > 0);
+  });
+}
+function abUpdate(id, x, y) {
+  if (!abPointers.has(id)) return;
+  var btn = abBtnAt(x, y), old = abPointers.get(id);
+  if (btn === old) return;
+  if (old) touchSet(old, false);
+  if (btn) touchSet(btn, true);
+  abPointers.set(id, btn);
+  abHighlight();
+}
+abEl.addEventListener('pointerdown', function (e) {
+  e.preventDefault();
+  ensureAudio();
+  try { abEl.setPointerCapture(e.pointerId); } catch (err) {}
+  abPointers.set(e.pointerId, null);
+  abUpdate(e.pointerId, e.clientX, e.clientY);
+});
+abEl.addEventListener('pointermove', function (e) {
+  if (abPointers.has(e.pointerId)) {
+    e.preventDefault();
+    abUpdate(e.pointerId, e.clientX, e.clientY);
+  }
+});
+function abRelease(e) {
+  if (!abPointers.has(e.pointerId)) return;
+  e.preventDefault();
+  var btn = abPointers.get(e.pointerId);
+  if (btn) touchSet(btn, false);
+  abPointers.delete(e.pointerId);
+  abHighlight();
+}
+abEl.addEventListener('pointerup', abRelease);
+abEl.addEventListener('pointercancel', abRelease);
+abEl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 document.querySelectorAll('.touch [data-btn]').forEach(function (el) {
-  if (el.closest('.dpad')) return; /* pad handled by wedge tracking above */
+  if (el.closest('.dpad') || el.closest('.ab')) return; /* slide-tracked above */
   var btn = el.getAttribute('data-btn');
   var held = false;
   function on(e) {
