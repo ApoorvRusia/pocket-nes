@@ -165,6 +165,9 @@ function updateButtons() {
   btnLoad.disabled = !active || !savedState;
   btnPause.textContent = paused ? '▶ RESUME' : '❚❚ PAUSE';
   btnMute.textContent = muted ? '🔇 MUTED' : '🔊 SOUND';
+  /* short labels for the compact fullscreen chrome row */
+  btnPause.dataset.short = paused ? '▶' : '❚❚';
+  btnMute.dataset.short = muted ? '🔇' : '🔊';
 }
 
 function parseHeader(bytes) {
@@ -441,6 +444,7 @@ function isFullscreen() {
 function updateFullBtn() {
   var on = isFullscreen() || playCol.classList.contains('maximized');
   btnFull.textContent = on ? '⛶ EXIT FULL' : '⛶ FULL SCREEN';
+  btnFull.dataset.short = on ? '⛶ EXIT' : '⛶ FULL';
 }
 function exitMaximized() { playCol.classList.remove('maximized'); updateFullBtn(); }
 function toggleFullscreen() {
