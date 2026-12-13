@@ -334,10 +334,58 @@ document.addEventListener('keyup', function (e) {
   e.preventDefault();
   press(btn2, false, 2);
 });
+/* Touch pad. D-pad is 4-way by default; the D-PAD toggle switches to
+   8-way, where the corner zones send both directions from one touch
+   (diagonal aim in run-and-gun games). The choice is the only thing
+   this page stores, and only once the visitor toggles it. */
+var dpadEl = document.getElementById('dpad');
+var dpadToggle = document.getElementById('dpadToggle');
+var dpad8 = false;
+try { dpad8 = localStorage.getItem('pocket-nes-dpad') === '8'; } catch (e) {}
+function applyDpadMode() {
+  dpadEl.classList.toggle('dpad8', dpad8);
+  dpadToggle.textContent = dpad8 ? 'D-PAD 8-WAY' : 'D-PAD 4-WAY';
+  dpadToggle.setAttribute('aria-pressed', dpad8 ? 'true' : 'false');
+}
+dpadToggle.addEventListener('click', function () {
+  dpad8 = !dpad8;
+  try { localStorage.setItem('pocket-nes-dpad', dpad8 ? '8' : '4'); } catch (e) {}
+  applyDpadMode();
+  dpadToggle.blur();
+});
+applyDpadMode();
+/* Held-direction refcounts: a corner and its cardinal can overlap
+   (two thumbs), so a direction releases only when every holder lets go. */
+var touchHeld = {};
+function touchSet(btn, down) {
+  btn.split('+').forEach(function (part) {
+    var n = (touchHeld[part] || 0) + (down ? 1 : -1);
+    if (n < 0) n = 0;
+    touchHeld[part] = n;
+    if (down && n === 1) press(part, true);
+    if (!down && n === 0) press(part, false);
+    var el = dpadEl.querySelector('[data-btn="' + part + '"]');
+    if (el) el.classList.toggle('pressed', n > 0);
+  });
+}
 document.querySelectorAll('.touch [data-btn]').forEach(function (el) {
   var btn = el.getAttribute('data-btn');
-  function on(e) { e.preventDefault(); ensureAudio(); press(btn, true); }
-  function off(e) { e.preventDefault(); press(btn, false); }
+  var held = false;
+  function on(e) {
+    e.preventDefault();
+    if (held) return;
+    held = true;
+    ensureAudio();
+    el.classList.add('pressed');
+    touchSet(btn, true);
+  }
+  function off(e) {
+    e.preventDefault();
+    if (!held) return;
+    held = false;
+    el.classList.remove('pressed');
+    touchSet(btn, false);
+  }
   el.addEventListener('pointerdown', on);
   el.addEventListener('pointerup', off);
   el.addEventListener('pointerleave', off);
