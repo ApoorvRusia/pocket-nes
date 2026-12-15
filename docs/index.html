@@ -108,7 +108,15 @@ h1 .nes{color:var(--gold)}
  -webkit-backdrop-filter:blur(6px) saturate(1.15);backdrop-filter:blur(6px) saturate(1.15);
  box-shadow:0 8px 20px rgba(0,0,0,.45);text-shadow:0 1px 6px rgba(0,0,0,.9)}
 .shelf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:460px){.shelf{grid-template-columns:1fr}}
+/* Phone shelf column (variant B, approved 2026-12-15): the whole
+   shelf panel — drop pill, heading, sub, cards — narrows to an
+   85% centered column so the tiles float thinner with era art
+   showing on both sides instead of stretching edge to edge.
+   Desktop keeps the two-column shelf in its side column. */
+@media(max-width:460px){
+ .shelf{grid-template-columns:1fr}
+ .panel{width:85%;margin-left:auto;margin-right:auto}
+}
 /* Preview art is full-bleed (2026-12-13): no card padding or inner
    frame around the image — it runs edge to edge across the top,
    left and right of the card, with the card's rounded corners
@@ -573,6 +581,6 @@ body.intro-playing .panel{animation:introSettle .5s .82s ease both}
   </footer>
 </main>
 <script src="vendor/jsnes.min.js"></script>
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>
