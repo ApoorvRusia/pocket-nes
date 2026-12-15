@@ -61,7 +61,7 @@ in [CREDITS.md](CREDITS.md) and on the page itself.
 | ⛶ **Big screen** | Full-screen and theater modes — on phones the TV goes edge-to-edge and sits higher in portrait with Select/Start and the D-pad toggle in a row hugging the screen at a fixed 10px gap on any phone height, a clear gap, then oversized play controls below, and fills the height in landscape with the D-pad / A-B split left and right, Select/Start up top clear of the D-pad, era artwork behind it, 4:3 kept, every control on-screen |
 | 🔊 **Sound** | Original chiptune audio, mutable from the TV bar |
 | 💾 **Save states** | Save/load a state in the tab — it lives in memory only and is gone when you close it |
-| ⏸️ **Pause & reset** | From the TV bar, like a real console |
+| ⏸️ **Pause & reset** | From the TV bar, like a real console — the power and channel labels sit on one centered front-panel strip under the screen, with the pause, reset, sound, save, load, theater, and full-screen buttons centered in rows below it |
 
 ## Privacy by design
 
