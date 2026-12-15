@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pocket NES — free 8-bit homebrew in your browser</title>
-<meta name="description" content="Play legally free NES homebrew games in your browser, or drop in your own .nes cartridge. No downloads, no installs.">
+<meta name="description" content="Play legally free NES homebrew games in your browser, buy top paid homebrew from its makers and drop it in, or bring your own .nes cartridge.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--ink:#fff;--dim:#c9d4ff;--red:#e60012;--gold:#ffd32a;--green:#7bed9f}
@@ -108,6 +108,32 @@ h1 .nes{color:var(--gold)}
  -webkit-backdrop-filter:blur(6px) saturate(1.15);backdrop-filter:blur(6px) saturate(1.15);
  box-shadow:0 8px 20px rgba(0,0,0,.45);text-shadow:0 1px 6px rgba(0,0,0,.9)}
 .shelf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* Shelf tabs (2026-12-15): a floating pill bar under the heading —
+   PLAY FREE (default, gold when active) and BUY & DROP IN, each with
+   its honest count. The sub copy swaps per tab. Inside the BUY tab a
+   labelled free / name-your-price row follows the paid picks; those
+   cards are never counted as paid. */
+.shelf-tabs{display:flex;gap:4px;margin-bottom:10px;padding:4px;border-radius:999px;
+ background:rgba(8,10,34,.45);border:2px solid rgba(255,255,255,.28);
+ -webkit-backdrop-filter:blur(6px) saturate(1.15);backdrop-filter:blur(6px) saturate(1.15);
+ box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.shelf-tab{flex:1;font:inherit;font-size:12px;font-weight:700;letter-spacing:1.5px;
+ color:var(--ink);background:none;border:none;border-radius:999px;cursor:pointer;
+ padding:10px 6px;min-height:44px;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.shelf-tab .tab-count{opacity:.75;font-weight:400}
+.shelf-tab[aria-selected="true"]{background:var(--gold);color:#111;text-shadow:none;
+ box-shadow:0 2px 10px rgba(255,211,42,.45)}
+.shelf-tab:hover:not([aria-selected="true"]){background:rgba(255,255,255,.12)}
+.shelf-tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.panel h3{display:inline-block;font-size:12.5px;letter-spacing:3px;color:var(--gold);
+ margin:18px 0 8px;padding:7px 14px;border-radius:999px;
+ background:rgba(8,10,34,.45);border:2px solid rgba(255,255,255,.28);
+ -webkit-backdrop-filter:blur(6px) saturate(1.15);backdrop-filter:blur(6px) saturate(1.15);
+ box-shadow:0 8px 20px rgba(0,0,0,.45);text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.price-chip{position:absolute;top:10px;left:10px;z-index:1;background:rgba(4,6,28,.82);
+ color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;
+ font-size:10.5px;font-weight:700;letter-spacing:1px;padding:2px 8px;
+ box-shadow:0 2px 6px rgba(0,0,0,.6)}
 /* Phone shelf column (variant B, approved 2026-12-15): the whole
    shelf panel — drop pill, heading, sub, cards — narrows to an
    85% centered column so the tiles float thinner with era art
@@ -152,7 +178,8 @@ h1 .nes{color:var(--gold)}
 /* Floating shelf on phones: stronger card/pill backing (55%) so
    meta text stays readable over the bright portrait art. */
 @media(max-width:640px){
- .card,.panel h2,.panel .sub,.drop{background:rgba(8,10,34,.55)}
+ .card,.panel h2,.panel h3,.panel .sub,.drop,.shelf-tabs{background:rgba(8,10,34,.55)}
+ .shelf-tab{font-size:11px;letter-spacing:1px;padding:10px 2px}
  .drop.over{background:rgba(255,211,42,.12)}
 }
 .controls{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;color:var(--dim);font-size:12.5px}
@@ -539,10 +566,24 @@ body.intro-playing .panel{animation:introSettle .5s .82s ease both}
         <span>or tap to browse — it never leaves your browser</span>
       </div>
       <input type="file" id="file" accept=".nes" hidden>
-      <h2>★ THE SHELF — FREE HOMEBREW</h2>
-      <p class="sub">Games marked <b>PLAY</b> run right here. Games marked <b>GET IT</b> are free from
-      their makers but can't be re-hosted here — grab the .nes from the maker, then drop it in above.</p>
-      <div class="shelf" id="shelf"></div>
+      <h2>★ THE SHELF</h2>
+      <div class="shelf-tabs" role="tablist" aria-label="Shelf">
+        <button class="shelf-tab" id="tabFree" role="tab" aria-selected="true"
+          aria-controls="panelFree">▶ PLAY FREE · <span class="tab-count" id="countFree"></span></button>
+        <button class="shelf-tab" id="tabBuy" role="tab" aria-selected="false" tabindex="-1"
+          aria-controls="panelBuy">BUY &amp; DROP IN · <span class="tab-count" id="countBuy"></span></button>
+      </div>
+      <p class="sub" id="shelfSub">These run right here in your browser — tap a card and play. Nothing to download.</p>
+      <div id="panelFree" role="tabpanel" aria-labelledby="tabFree">
+        <div class="shelf" id="shelfFree"></div>
+      </div>
+      <div id="panelBuy" role="tabpanel" aria-labelledby="tabBuy" hidden>
+        <div class="shelf" id="shelfBuy"></div>
+        <h3>★ ALSO FREE / NAME YOUR PRICE</h3>
+        <p class="sub">Not paid picks — these are free (or name-your-price) from their makers but
+        can't be re-hosted here. Grab the .nes from the maker, then drop it in above.</p>
+        <div class="shelf" id="shelfFreeRow"></div>
+      </div>
     </div>
   </section>
 
@@ -557,16 +598,20 @@ body.intro-playing .panel{animation:introSettle .5s .82s ease both}
     <summary>★ CREDITS &amp; LICENSES <span class="hint"></span></summary>
     <div class="credits-body">
     <p>Every game on this shelf is homebrew — made by indie developers for the NES decades after
-    the console's commercial life, and released free by its maker. I only host ROM files here where
-    the maker's license or terms clearly allow redistribution; everything else links to the maker's
-    own page. If you're a maker and want your game added, changed, or removed, open an issue on the repo.</p>
+    the console's commercial life. The PLAY FREE tab hosts ROM files only where the maker's license
+    or terms clearly allow redistribution. The BUY &amp; DROP IN tab links to paid games on their
+    makers' own store pages (prices checked December 2026 — the store page wins if a sale is on),
+    plus a labelled row of free / name-your-price maker downloads; nothing there is hosted here.
+    If you're a maker and want your game added, changed, or removed, open an issue on the repo.</p>
     <ul id="creditList"></ul>
     <p>Emulation by <b>JSNES</b> 3.1.0 (Apache License 2.0; license text in <a href="vendor/JSNES-LICENSE.txt">vendor/JSNES-LICENSE.txt</a>), bundled locally — this page makes no external requests.
     Background art is original pixel art created for this page — animated homage heroes
     on wider screens, a dedicated portrait 8-bit lineup on phones; no franchise characters.
-    Shelf previews for games that play here are real screenshots captured from the bundled ROMs;
-    previews for maker-link games are original illustrations evoking each game's genre — not
-    screenshots and not the makers' artwork.
+    Shelf previews for games that play here are real screenshots captured from the bundled ROMs.
+    Previews on the BUY &amp; DROP IN tab are the makers' own store cover art (or a store
+    screenshot; Micro Mages keeps its original illustration), resized and bundled here so the page
+    stays zero-external-request; the free-row previews are original illustrations evoking each
+    game's genre. All rights stay with the makers.
     Pocket NES is a fan-made player and is not affiliated with Nintendo.</p>
     </div>
    </details>
@@ -581,6 +626,6 @@ body.intro-playing .panel{animation:introSettle .5s .82s ease both}
   </footer>
 </main>
 <script src="vendor/jsnes.min.js"></script>
-<script src="app.js?v=16"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>
