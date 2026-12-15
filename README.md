@@ -27,6 +27,14 @@ also drop in your own `.nes` file; it never leaves your browser.
 
 ## What's on the shelf
 
+The shelf has two tabs. **▶ PLAY FREE** (the default) runs right in the page.
+**BUY & DROP IN** is my shortlist of the best paid NES homebrew — buy the
+`.nes` from its maker, drop it onto the page, and it plays here — followed
+by a clearly labelled row of free / name-your-price maker downloads that
+can't be re-hosted here.
+
+### ▶ Play free — 6 games, in-page
+
 | Game | Maker | How it plays here |
 |---|---|---|
 | **Super Tilt Bro** | sgadrat & contributors | ▶ Plays in-page (no-network UNROM build, compiled from the official WTFPL source) |
@@ -35,24 +43,57 @@ also drop in your own `.nes` file; it never leaves your browser.
 | **Lawn Mower** | Shiru | ▶ Plays in-page (public domain) |
 | **Chase** | Shiru | ▶ Plays in-page (public domain) |
 | **Concentration Room** | Damian Yerrick | ▶ Plays in-page (GPL-3.0-or-later + author's iNES exception) |
+
+### Buy & drop in — 14 paid picks from their makers
+
+Prices checked December 2026; sales happen, so the maker's store page wins.
+
+| Game | Maker | Price |
+|---|---|---|
+| **Micro Mages** | Morphcat Games | $9.99 |
+| **Alwa's Awakening: The 8-Bit Edition** | Elden Pixels | $9.99 |
+| **Project Blue** | toggleswitch | $10.00 |
+| **Witch n' Wiz** | Matt Hughson | $9.99 |
+| **Lizard** | Brad Smith | $10.00 |
+| **Battle Kid: Fortress of Peril** | Sivak Games | $10.00 |
+| **Trophy** | Gradual Games | $10.00 |
+| **Twin Dragons** | Broke Studio | $9.00 |
+| **Orebody: Binder's Tale** | Orebody Inc. | $9.99 |
+| **Nebs 'n Debs** | Dullahan Software | $9.99 |
+| **Eyra, the Crow Maiden** | Second Dimension | $10.00 |
+| **NEScape!** | KHAN Games | $10.00 |
+| **Flea!** | Lowtek Games | $8.00 |
+| **Doodle World** | Nate Peters | $10.00 |
+
+Compatibility notes ride on each card — which edition to buy, when to unzip
+first, and which file to drop when a download ships both mapper-30 and
+mapper-2 builds (mapper 30 and 69 don't run in this emulator; the player
+reads the cartridge header on drop-in and tells you instead of booting a
+black screen).
+
+### Also free / name your price
+
+| Game | Maker | How it plays here |
+|---|---|---|
 | **Blade Buster** | High Level Challenge | Free from the maker → drop it in |
 | **Alter Ego** | Shiru / Denis Grachev | Free from the maker → drop it in |
-| **Böbl** | Morphcat Games | Free from the maker (needs FME-7 — use a desktop emulator) |
+| **Böbl** | Morphcat Games | Free from the maker (mapper 69 — use a desktop emulator) |
 | **Spacegulls** | Morphcat Games | Free from the maker → drop it in |
-| **Micro Mages** | Morphcat Games | Paid game, worth it → drop it in |
 
 I only host a ROM file here when the maker's license or terms clearly allow
-redistribution. Free-to-download is not the same as free-to-rehost, so the
-rest link to the maker's own page — grab the game there, drop the `.nes` onto
-the page, and it plays. Full per-game credits, licenses, and source links are
-in [CREDITS.md](CREDITS.md) and on the page itself.
+redistribution. Free-to-download is not the same as free-to-rehost, and paid
+games belong on their makers' store pages — so those cards link out, and
+the game you buy or download plays here when you drop it in. Full per-game
+credits, licenses, prices, and source links are in [CREDITS.md](CREDITS.md)
+and on the page itself.
 
 ## Features
 
 | | |
 |---|---|
 | 🕹️ **Instant play** | Click a shelf card, game boots on the CRT screen with scanlines |
-| 🖼️ **Preview shelf** | Every card shows the game at a glance — real screenshots for playable games, full-bleed to the card's top and side edges with no inner frame, title and details padded below the art |
+| 🗂️ **Tabbed shelf** | PLAY FREE by default (gold pill, honest counts on both tabs); BUY & DROP IN swaps in the paid picks with price chips and GET IT badges, plus a labelled free / name-your-price row that never inflates the paid count — arrow keys move between tabs, and on phones the whole shelf floats as a thinner centered column over the era art |
+| 🖼️ **Preview shelf** | Every card shows the game at a glance — real screenshots for playable games, makers' store cover art for the paid picks, full-bleed to the card's top and side edges with no inner frame, title and details padded below the art |
 | 📼 **Bring your own cartridge** | Drop bar sits right above the shelf — drag & drop any `.nes` file, or tap to browse |
 | ⌨️ **Keyboard** | Arrows = D-pad, `Z` = B, `X` = A, `Enter` = Start, `Shift` = Select, `P` = pause; player 2 on `WASD` + `F`/`G` — the keys are shown in chips right under the console on desktop, no scrolling to the footer to find them |
 | 📱 **Touch** | Full-size D-pad buttons whose four cardinals stretch inward to meet at the center point — slide your thumb between directions without lifting, no dead center square — Start/Select, and big diagonal A/B buttons (B lower-left, A upper-right — slide your thumb between them without lifting, or roll into the wide A+B bridge between them to press both with one thumb; in portrait Select/Start and the D-pad toggle sit in one row hugging the screen at a fixed 10px gap on any phone height, with a clear gap above the play controls, so the D-pad and A/B get the whole width and grow bigger still) on phones and tablets — D-pad toggles 4-way / 8-way (corner buttons become diagonals for run-and-gun aim), choice remembered on the device; bright highlighter outlines and a static glow make every button pop against the era art, pressed buttons flare gold |
