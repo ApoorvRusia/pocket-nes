@@ -1,10 +1,14 @@
 # Credits, licenses, and sources
 
-Every game on the Pocket NES shelf is homebrew, released by its maker. A ROM
-file is hosted in this repo **only** where the maker's license or terms
-clearly permit redistribution. Everything else is a link card to the maker's
-own page: download it there, drop the `.nes` onto the page, and it plays in
-your browser. Nothing a visitor drops in is uploaded or stored anywhere.
+Every game on the Pocket NES shelf is homebrew, released by its maker. The
+shelf has two tabs. **PLAY FREE** hosts a ROM file in this repo **only**
+where the maker's license or terms clearly permit redistribution.
+**BUY & DROP IN** is link cards to paid games on their makers' own store
+pages — prices checked 2026-12-15, and the store page wins if a sale is on —
+plus a clearly labelled row of free / name-your-price maker downloads that
+are never counted as paid picks. Buy or download there, drop the `.nes`
+onto the page, and it plays in your browser. Nothing a visitor drops in is
+uploaded or stored anywhere.
 
 ## Hosted here (play in-page)
 
@@ -63,7 +67,71 @@ your browser. Nothing a visitor drops in is uploaded or stored anywhere.
 - File: `docs/roms/concentration-room.nes` (mapper 0)
   sha256 `2ce17df1ad66a8a0533c0a8739f5b5ebe275c264924bbe350c42c5ac0394f20e`
 
-## Link cards (not hosted here)
+## Buy & drop in (paid, not hosted here)
+
+Prices checked 2026-12-15 against each maker's store page. Mapper notes are
+only stated where the maker/research confirmed them; the player reads the
+iNES header on drop-in and warns instead of booting a black screen when a
+mapper is unsupported (mapper 30 and 69 do not run in JSNES — where a
+download ships a mapper-2 build, drop that file).
+
+### Micro Mages — Morphcat Games — $9.99
+- Maker's page: https://morphcatgames.itch.io/micromages
+- Mapper 0 — buy it, drop the `.nes` in, and it plays here.
+
+### Alwa's Awakening: The 8-Bit Edition — Elden Pixels (NES port: Brad Smith) — $9.99
+- Maker's page: https://eldenpixels.itch.io/alwas-awakening-the-8-bit-edition
+- Mapper 2 (UxROM), battery save. Buy this 8-Bit Edition — the PC version
+  of the same name and price contains no ROM.
+
+### Project Blue — toggleswitch / FrankenGraphics — $10.00
+- Maker's page: https://toggleswitch.itch.io/projectblue
+- English and Japanese ROMs included.
+
+### Witch n' Wiz — Matt Hughson — $9.99
+- Maker's page: https://mhughson.itch.io/witch-n-wiz
+
+### Lizard — Brad Smith (rainwarrior) — $10.00
+- Maker's page: https://rainwarrior.itch.io/lizard
+- ROM plus a Steam key.
+
+### Battle Kid: Fortress of Peril — Sivak Games / 8-Bit Legit — $10.00
+- Maker's page: https://8bitlegit.itch.io/battle-kid-fortress-of-peril
+- ROM plus manual PDF.
+
+### Trophy — Gradual Games / 6502 Collective — $10.00
+- Maker's page: https://6502collective.itch.io/trophy
+- MMC3 (mapper 4) — plays here.
+
+### Twin Dragons — Broke Studio — $9.00
+- Maker's page: https://broke-studio.itch.io/twin-dragons
+
+### Orebody: Binder's Tale — Orebody Inc. — $9.99
+- Maker's page: https://orebodyinc.itch.io/orebody-binders-tale
+- ROM inside a zip — unzip, then drop the `.nes` in.
+
+### Nebs 'n Debs — Dullahan Software — $9.99
+- Maker's page: https://dullahan-software.itch.io/nebs-n-debs
+
+### Eyra, the Crow Maiden — Second Dimension — $10.00
+- Maker's page: https://www.second-dimension.com/store/eyra-the-crow-maiden
+- Choose the "NES, Digital Package" option ($10.00, confirmed in stock
+  2026-12-15); the other options are physical carts.
+
+### NEScape! — KHAN Games — $10.00
+- Maker's page: https://khangames.itch.io/nescape
+- Includes PC builds. Optional mouse support does not work in this player;
+  pad and keyboard do.
+
+### Flea! — Lowtek Games — $8.00
+- Maker's page: https://lowtekgames.itch.io/fleanes
+- Ships mapper-30 and mapper-2 builds — drop the mapper-2 `.nes`.
+
+### Doodle World — Nate Peters — $10.00
+- Maker's page: https://natepeters.itch.io/doodle-world
+- Ships mapper-30 and mapper-2 builds — drop the mapper-2 `.nes`.
+
+## Also free / name your price (not hosted here)
 
 ### Blade Buster — High Level Challenge
 - Free download from the maker; no redistribution license is stated on the
@@ -90,11 +158,6 @@ your browser. Nothing a visitor drops in is uploaded or stored anywhere.
 - Maker's page: https://morphcatgames.itch.io/spacegulls
 - Mapper 2 (UxROM) — drop the `.nes` in and it plays here.
 
-### Micro Mages — Morphcat Games
-- A paid game; there is no free demo. Not hosted here.
-- Maker's page: https://morphcatgames.itch.io/micromages
-- Mapper 0 — buy it, drop the `.nes` in, and it plays here.
-
 ## Emulator and art
 
 - **JSNES 3.1.0** by Ben Firshman and contributors, Apache License 2.0,
@@ -117,5 +180,13 @@ your browser. Nothing a visitor drops in is uploaded or stored anywhere.
     pixel-art illustrations created for this page, evoking each game's
     genre. They are **not** screenshots and not the makers' artwork or
     sprites, since those ROMs are not hosted here.
+  - The other BUY & DROP IN previews (Alwa's Awakening, Project Blue,
+    Witch n' Wiz, Lizard, Battle Kid, Trophy, Twin Dragons, Orebody,
+    Nebs 'n Debs, Eyra, Flea!, Doodle World cover art, and the NEScape!
+    store screenshot): the makers' own store-page promotional images,
+    resized to 512×384 WebP and bundled same-origin so the page makes zero
+    external requests. They identify the game each card links to; all
+    rights stay with the makers, and any maker can have theirs removed by
+    opening an issue.
 
 Pocket NES is a fan-made player and is not affiliated with Nintendo.

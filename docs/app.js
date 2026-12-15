@@ -128,54 +128,114 @@ roomIntro.addEventListener('pointerdown', function (e) {
 setBackground();
 playIntro();
 
-/* Shelf data. type:'play' ROMs are hosted here under a license/terms that
-   allow redistribution; type:'link' games are free from their maker but not
-   licensed for re-hosting, so the card links to the maker's own page. */
+/* Shelf data, sorted honestly into tabs (2026-12-15):
+   tab:'free'    type:'play' ROMs hosted here under a license/terms that
+                 allow redistribution — they run in-page, free.
+   tab:'buy'     paid games sold by their makers as .nes downloads; the
+                 card links to the maker's own store page with the price
+                 checked 2026-12-15 (sales happen — the store page wins).
+   tab:'freerow' free / name-your-price maker downloads that can't be
+                 re-hosted here; shown in a labelled row inside the BUY
+                 tab and never counted as paid picks. */
 var GAMES = [
-  { type:'play', title:'Super Tilt Bro', img:'assets/previews/super-tilt-bro.png', alt:'Super Tilt Bro gameplay screenshot — two fighters on a floating stage', rom:'roms/super-tilt-bro.nes', color:'#1e90ff',
+  { tab:'free', type:'play', title:'Super Tilt Bro', img:'assets/previews/super-tilt-bro.png', alt:'Super Tilt Bro gameplay screenshot — two fighters on a floating stage', rom:'roms/super-tilt-bro.nes', color:'#1e90ff',
     meta:'Versus platform fighter · 1–2P · by sgadrat',
     url:'https://sgadrat.itch.io/super-tilt-bro',
     credit:'by Sylvain Gadrat (sgadrat) and contributors. WTFPL — the author explicitly permits redistribution; this is the no-network UNROM build compiled from the official source so it runs in this emulator.' },
-  { type:'play', title:'Lan Master', img:'assets/previews/lan-master.png', alt:'Lan Master gameplay screenshot — a grid of network tiles to connect', rom:'roms/lan-master.nes', color:'#ffa502',
+  { tab:'free', type:'play', title:'Lan Master', img:'assets/previews/lan-master.png', alt:'Lan Master gameplay screenshot — a grid of network tiles to connect', rom:'roms/lan-master.nes', color:'#ffa502',
     meta:'NetWalk-style puzzler · 1P · by Shiru',
     url:'https://shiru.untergrund.net/software.shtml',
     credit:'by Shiru (2011). Released into the public domain, per its manual. ROM from the maker’s own site.' },
-  { type:'play', title:'Zooming Secretary', img:'assets/previews/zooming-secretary.png', alt:'Zooming Secretary gameplay screenshot — office platforms and ladders', rom:'roms/zooming-secretary.nes', color:'#ff6b81',
+  { tab:'free', type:'play', title:'Zooming Secretary', img:'assets/previews/zooming-secretary.png', alt:'Zooming Secretary gameplay screenshot — office platforms and ladders', rom:'roms/zooming-secretary.nes', color:'#ff6b81',
     meta:'Game & Watch-style arcade · 1P · Shiru + PinWizz',
     url:'https://shiru.untergrund.net/software.shtml',
     credit:'by Shiru (code/sound) and Alexei “PinWizz” Bespalko (graphics), 2011. Creative Commons Attribution (CC BY), per its manual. ROM from the maker’s own site.' },
-  { type:'play', title:'Lawn Mower', img:'assets/previews/lawn-mower.png', alt:'Lawn Mower gameplay screenshot — a mower cutting a green lawn', rom:'roms/lawn-mower.nes', color:'#2ed573',
+  { tab:'free', type:'play', title:'Lawn Mower', img:'assets/previews/lawn-mower.png', alt:'Lawn Mower gameplay screenshot — a mower cutting a green lawn', rom:'roms/lawn-mower.nes', color:'#2ed573',
     meta:'Mow-the-lawn arcade · 1P · by Shiru',
     url:'https://shiru.untergrund.net/software.shtml',
     credit:'by Shiru (2011). Released into the public domain, per its manual. ROM from the maker’s own site.' },
-  { type:'play', title:'Chase', img:'assets/previews/chase.png', alt:'Chase gameplay screenshot — a maze of blocks and gems', rom:'roms/chase.nes', color:'#eccc68',
+  { tab:'free', type:'play', title:'Chase', img:'assets/previews/chase.png', alt:'Chase gameplay screenshot — a maze of blocks and gems', rom:'roms/chase.nes', color:'#eccc68',
     meta:'Maze chase · 1P · by Shiru',
     url:'https://shiru.untergrund.net/software.shtml',
     credit:'by Shiru (2012), public domain. ROM from the maker’s own site.' },
-  { type:'play', title:'Concentration Room', img:'assets/previews/concentration-room.png', alt:'Concentration Room gameplay screenshot — a ring of face-down cards', rom:'roms/concentration-room.nes', color:'#7bed9f',
+  { tab:'free', type:'play', title:'Concentration Room', img:'assets/previews/concentration-room.png', alt:'Concentration Room gameplay screenshot — a ring of face-down cards', rom:'roms/concentration-room.nes', color:'#7bed9f',
     meta:'Card-matching · 1–2P / vs CPU · Damian Yerrick',
     url:'https://github.com/pinobatch/croom-nes',
     credit:'by Damian Yerrick (2010). GPL-3.0-or-later with the author’s special exception permitting distribution of exact iNES copies without source; source is on GitHub. ROM is the author’s own release build.' },
-  { type:'link', title:'Blade Buster', img:'assets/previews/blade-buster.webp', alt:'Original pixel-art illustration evoking a vertical shoot-em-up boss fight (not a screenshot)', color:'#ff4757',
+
+  { tab:'buy', type:'link', title:'Micro Mages', price:'$9.99', img:'assets/previews/micro-mages.webp', alt:'Original pixel-art illustration of four tiny wizards in a castle (not a screenshot)', color:'#ff6b81',
+    meta:'Co-op platformer · 1–4P · Morphcat — mapper 0, plays here',
+    url:'https://morphcatgames.itch.io/micromages',
+    credit:'by Morphcat Games. A paid game (no free demo), so it is not hosted here — buy it from the maker and drop the .nes in above; mapper 0, it plays here.' },
+  { tab:'buy', type:'link', title:'Alwa’s Awakening: The 8-Bit Edition', price:'$9.99', img:'assets/previews/alwas-awakening.webp', alt:'Alwa’s Awakening: The 8-Bit Edition cover art from the maker’s store page', color:'#a55eea',
+    meta:'Metroidvania platformer · Elden Pixels — buy this 8-Bit Edition (mapper 2), not the PC version',
+    url:'https://eldenpixels.itch.io/alwas-awakening-the-8-bit-edition',
+    credit:'by Elden Pixels (NES port by Brad Smith). Paid NES remake with battery save; not hosted here — buy the 8-Bit Edition from the maker (the PC version of the same name has no ROM) and drop the .nes in above.' },
+  { tab:'buy', type:'link', title:'Project Blue', price:'$10.00', img:'assets/previews/project-blue.webp', alt:'Project Blue cover art from the maker’s store page', color:'#45aaf2',
+    meta:'Action platformer · toggleswitch — English + Japanese ROMs included',
+    url:'https://toggleswitch.itch.io/projectblue',
+    credit:'by toggleswitch with FrankenGraphics. Paid download with English and Japanese ROMs; not hosted here — buy it from the maker and drop the .nes in above.' },
+  { tab:'buy', type:'link', title:'Witch n’ Wiz', price:'$9.99', img:'assets/previews/witch-n-wiz.webp', alt:'Witch n’ Wiz cover art from the maker’s store page', color:'#8854d0',
+    meta:'Puzzle adventure · Matt Hughson',
+    url:'https://mhughson.itch.io/witch-n-wiz',
+    credit:'by Matt Hughson. Paid download; not hosted here — buy it from the maker and drop the .nes in above.' },
+  { tab:'buy', type:'link', title:'Lizard', price:'$10.00', img:'assets/previews/lizard.webp', alt:'Lizard cartridge label art from the maker’s store page', color:'#2ed573',
+    meta:'Action-adventure platformer · Brad Smith — ROM + Steam key',
+    url:'https://rainwarrior.itch.io/lizard',
+    credit:'by Brad Smith (rainwarrior). Paid download including the ROM and a Steam key; not hosted here — buy it from the maker and drop the .nes in above.' },
+  { tab:'buy', type:'link', title:'Battle Kid: Fortress of Peril', price:'$10.00', img:'assets/previews/battle-kid.webp', alt:'Battle Kid: Fortress of Peril cover art from the maker’s store page', color:'#20bf6b',
+    meta:'Hardcore platformer · Sivak Games — ROM + manual PDF',
+    url:'https://8bitlegit.itch.io/battle-kid-fortress-of-peril',
+    credit:'by Sivak Games (sold via 8-Bit Legit). The 2010 homebrew hit; paid download with ROM and manual PDF, not hosted here — buy it from the maker and drop the .nes in above.' },
+  { tab:'buy', type:'link', title:'Trophy', price:'$10.00', img:'assets/previews/trophy.webp', alt:'Trophy cover art from the maker’s store page', color:'#f7b731',
+    meta:'Mega Man-style action, 9 levels · Gradual Games — MMC3, plays here',
+    url:'https://6502collective.itch.io/trophy',
+    credit:'by Gradual Games (sold via 6502 Collective). Paid .nes download (MMC3 / mapper 4); not hosted here — buy it from the maker and drop the .nes in above.' },
+  { tab:'buy', type:'link', title:'Twin Dragons', price:'$9.00', img:'assets/previews/twin-dragons.webp', alt:'Twin Dragons cover art from the maker’s store page', color:'#fc5c65',
+    meta:'Platformer with two switchable dragons · Broke Studio',
+    url:'https://broke-studio.itch.io/twin-dragons',
+    credit:'by Broke Studio. Paid download; not hosted here — buy it from the maker and drop the .nes in above.' },
+  { tab:'buy', type:'link', title:'Orebody: Binder’s Tale', price:'$9.99', img:'assets/previews/orebody.webp', alt:'Orebody: Binder’s Tale cover art from the maker’s store page', color:'#4b7bec',
+    meta:'Platform shooter · Orebody Inc. — unzip, then drop the .nes',
+    url:'https://orebodyinc.itch.io/orebody-binders-tale',
+    credit:'by Orebody Inc. Paid download (ROM inside a zip); not hosted here — buy it from the maker, unzip, and drop the .nes in above.' },
+  { tab:'buy', type:'link', title:'Nebs ’n Debs', price:'$9.99', img:'assets/previews/nebs-n-debs.webp', alt:'Nebs ’n Debs cover art from the maker’s store page', color:'#fd79a8',
+    meta:'Run-jump-dash platformer · Dullahan Software',
+    url:'https://dullahan-software.itch.io/nebs-n-debs',
+    credit:'by Dullahan Software. Paid download; not hosted here — buy it from the maker and drop the .nes in above.' },
+  { tab:'buy', type:'link', title:'Eyra, the Crow Maiden', price:'$10.00', img:'assets/previews/eyra.webp', alt:'Eyra, the Crow Maiden box art from the maker’s store page', color:'#eccc68',
+    meta:'Sword-and-sorcery action platformer · Second Dimension — pick the NES Digital Package',
+    url:'https://www.second-dimension.com/store/eyra-the-crow-maiden',
+    credit:'by Second Dimension. Paid download — choose the “NES, Digital Package” option on the maker’s store; not hosted here, drop the .nes in above.' },
+  { tab:'buy', type:'link', title:'NEScape!', price:'$10.00', img:'assets/previews/nescape.webp', alt:'NEScape! gameplay screenshot from the maker’s store page', color:'#7bed9f',
+    meta:'Escape-room adventure · KHAN Games — optional mouse control won’t work here, pad/keyboard does',
+    url:'https://khangames.itch.io/nescape',
+    credit:'by KHAN Games. Paid download including PC builds; not hosted here — buy it from the maker and drop the .nes in above. Its optional mouse support does not work in this player; pad and keyboard do.' },
+  { tab:'buy', type:'link', title:'Flea!', price:'$8.00', img:'assets/previews/flea.webp', alt:'Flea! cover art from the maker’s store page', color:'#ffa502',
+    meta:'Hardcore retro platformer · Lowtek Games — drop the mapper-2 .nes (not mapper 30)',
+    url:'https://lowtekgames.itch.io/fleanes',
+    credit:'by Lowtek Games. Paid download shipping mapper-30 and mapper-2 builds; not hosted here — buy it from the maker and drop the mapper-2 .nes in above (mapper 30 does not run in this emulator).' },
+  { tab:'buy', type:'link', title:'Doodle World', price:'$10.00', img:'assets/previews/doodle-world.webp', alt:'Doodle World cover art from the maker’s store page', color:'#d1d8e0',
+    meta:'By Nate Peters — drop the mapper-2 .nes (not mapper 30)',
+    url:'https://natepeters.itch.io/doodle-world',
+    credit:'by Nate Peters. Paid download shipping mapper-30 and mapper-2 builds; not hosted here — buy it from the maker and drop the mapper-2 .nes in above (mapper 30 does not run in this emulator).' },
+
+  { tab:'freerow', type:'link', title:'Blade Buster', price:'FREE', img:'assets/previews/blade-buster.webp', alt:'Original pixel-art illustration evoking a vertical shoot-em-up boss fight (not a screenshot)', color:'#ff4757',
     meta:'Shoot-’em-up · 1P · High Level Challenge — free from the maker, then drop it in',
     url:'http://hlc6502.web.fc2.com/Bbuster.htm',
     credit:'by High Level Challenge. Free download from the maker; no redistribution license is stated, so it is not hosted here — get it there and drop the .nes in above.' },
-  { type:'link', title:'Alter Ego', img:'assets/previews/alter-ego.webp', alt:'Original pixel-art illustration of a hero facing his mirror phantom (not a screenshot)', color:'#ffa502',
+  { tab:'freerow', type:'link', title:'Alter Ego', price:'FREE', img:'assets/previews/alter-ego.webp', alt:'Original pixel-art illustration of a hero facing his mirror phantom (not a screenshot)', color:'#ffa502',
     meta:'Puzzle platformer · 1P · Shiru / Denis Grachev — free from the maker, then drop it in',
     url:'https://shiru.untergrund.net/software.shtml',
     credit:'NES version by Shiru, original design by Denis Grachev, music by Kulor. Freeware, but no exact license was negotiated, so it is not hosted here — get it from the maker and drop the .nes in above.' },
-  { type:'link', title:'Böbl', img:'assets/previews/bobl.webp', alt:'Original pixel-art illustration of a frog in a bubble underwater (not a screenshot)', color:'#2ed573',
-    meta:'Bubble platformer · 1P · Morphcat — free from the maker (needs a desktop emulator)',
+  { tab:'freerow', type:'link', title:'Böbl', price:'NAME YOUR PRICE', img:'assets/previews/bobl.webp', alt:'Original pixel-art illustration of a frog in a bubble underwater (not a screenshot)', color:'#2ed573',
+    meta:'Bubble platformer · 1P · Morphcat — free from the maker (mapper 69: needs a desktop emulator)',
     url:'https://morphcatgames.itch.io/bobl',
     credit:'by Morphcat Games. Free (name-your-price) from the maker, with no redistribution grant, so it is not hosted here. It also needs the FME-7 mapper (69), which this browser emulator does not support — play it in Mesen or FCEUX.' },
-  { type:'link', title:'Spacegulls', img:'assets/previews/spacegulls.webp', alt:'Original pixel-art illustration of seagulls in space helmets (not a screenshot)', color:'#eccc68',
+  { tab:'freerow', type:'link', title:'Spacegulls', price:'NAME YOUR PRICE', img:'assets/previews/spacegulls.webp', alt:'Original pixel-art illustration of seagulls in space helmets (not a screenshot)', color:'#eccc68',
     meta:'Arcade action · 1–2P · Morphcat — free from the maker, then drop it in',
     url:'https://morphcatgames.itch.io/spacegulls',
     credit:'by Morphcat Games. Free (name-your-price) from the maker, with no redistribution grant, so it is not hosted here — get it there and drop the .nes in above; it will play here.' },
-  { type:'link', title:'Micro Mages', img:'assets/previews/micro-mages.webp', alt:'Original pixel-art illustration of four tiny wizards in a castle (not a screenshot)', color:'#ff6b81',
-    meta:'Co-op platformer · 1–4P · Morphcat — paid game, worth it',
-    url:'https://morphcatgames.itch.io/micromages',
-    credit:'by Morphcat Games. This one is a paid game (there is no free demo), so it is not hosted here — buy it from the maker and drop the .nes in above; it will play here.' },
 ];
 
 var SUPPORTED_MAPPERS = [0,1,2,3,4,5,7,9,11,34,38,66,71,79,94,118,119,140,180,240,241]; /* JSNES 3.1.0 */
@@ -319,9 +379,13 @@ function loadRomBytes(bytes, title) {
     return false;
   }
   if (SUPPORTED_MAPPERS.indexOf(header.mapper) === -1) {
+    var hint = header.mapper === 30
+      ? 'If the download included a mapper-2 version, drop that file instead — it plays here. ' +
+        'Otherwise try a desktop emulator like Mesen.'
+      : 'Try it in a desktop emulator like Mesen instead.';
     setStatus('"' + title + '" uses mapper ' + header.mapper + ', which this browser emulator ' +
               'does not support yet — it would boot to a black screen, so I have not loaded it. ' +
-              'Try it in a desktop emulator like Mesen instead.', true);
+              hint, true);
     return false;
   }
   ensureAudio();
@@ -361,10 +425,18 @@ function loadShelfGame(game, card) {
     .catch(function (e) { setStatus('Could not fetch ' + game.title + ' (' + e.message + ').', true); });
 }
 
-/* ---------- shelf + credits ---------- */
-var shelf = document.getElementById('shelf');
+/* ---------- shelf tabs + cards + credits ---------- */
+/* PLAY FREE is the default tab. BUY & DROP IN holds the paid maker
+   picks (counted on the tab) plus a clearly labelled free /
+   name-your-price row that is never counted as paid. Tab choice is
+   not stored — every visit starts on PLAY FREE. */
+var shelfFree = document.getElementById('shelfFree');
+var shelfBuy = document.getElementById('shelfBuy');
+var shelfFreeRow = document.getElementById('shelfFreeRow');
 var creditList = document.getElementById('creditList');
+var counts = { free: 0, buy: 0 };
 GAMES.forEach(function (g) {
+  if (counts.hasOwnProperty(g.tab)) counts[g.tab]++;
   var card;
   if (g.type === 'play') {
     card = document.createElement('button');
@@ -380,13 +452,15 @@ GAMES.forEach(function (g) {
     '<img class="card-img" alt="" loading="lazy" width="256" height="192">' +
     '<span class="card-title"></span>' +
     '<span class="card-meta"></span>' +
+    (g.price ? '<span class="price-chip"></span>' : '') +
     '<span class="badge' + (g.type === 'play' ? '' : ' link') + '">' +
       (g.type === 'play' ? '▶ PLAY' : 'GET IT ↗') + '</span>';
   var img = card.querySelector('.card-img');
   img.src = g.img; img.alt = g.alt;
   card.querySelector('.card-title').textContent = g.title;
   card.querySelector('.card-meta').textContent = g.meta;
-  shelf.appendChild(card);
+  if (g.price) card.querySelector('.price-chip').textContent = g.price;
+  (g.tab === 'free' ? shelfFree : g.tab === 'buy' ? shelfBuy : shelfFreeRow).appendChild(card);
 
   var li = document.createElement('li');
   var b = document.createElement('b'); b.textContent = g.title;
@@ -398,6 +472,42 @@ GAMES.forEach(function (g) {
   li.appendChild(a);
   creditList.appendChild(li);
 });
+
+var SHELF_SUBS = {
+  free: 'These run right here in your browser — tap a card and play. Nothing to download.',
+  buy: 'Top picks from their makers — buy the .nes there, then drop it in above and it plays here. ' +
+       'Prices checked December 2026; sales happen, the store page wins. If a download offers a ' +
+       'choice of mappers, pick mapper 2 — mapper 30 and 69 don’t run in this emulator.'
+};
+var shelfTabs = [
+  { tab: document.getElementById('tabFree'), panel: document.getElementById('panelFree'), key: 'free' },
+  { tab: document.getElementById('tabBuy'), panel: document.getElementById('panelBuy'), key: 'buy' }
+];
+var shelfSub = document.getElementById('shelfSub');
+document.getElementById('countFree').textContent = counts.free;
+document.getElementById('countBuy').textContent = counts.buy;
+function selectShelfTab(index, focus) {
+  shelfTabs.forEach(function (t, i) {
+    var on = i === index;
+    t.tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    t.tab.tabIndex = on ? 0 : -1;
+    t.panel.hidden = !on;
+    if (on) shelfSub.textContent = SHELF_SUBS[t.key];
+  });
+  if (focus) shelfTabs[index].tab.focus();
+}
+shelfTabs.forEach(function (t, i) {
+  t.tab.addEventListener('click', function () { selectShelfTab(i, false); });
+  t.tab.addEventListener('keydown', function (e) {
+    var n = shelfTabs.length, next = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % n;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i + n - 1) % n;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = n - 1;
+    if (next !== null) { e.preventDefault(); selectShelfTab(next, true); }
+  });
+});
+selectShelfTab(0, false);
 
 /* ---------- drop your own ---------- */
 var drop = document.getElementById('drop');
